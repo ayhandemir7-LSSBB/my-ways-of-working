@@ -62,6 +62,12 @@ class Structure(unittest.TestCase):
         for name, limit in {"AGENTS.md": 130, "CLAUDE.md": 200, "docs/agents/task.md": 30}.items():
             self.assertLessEqual(len(read(name).splitlines()), limit, name)
 
+    def test_the_limit_of_steps_is_the_same_in_the_setting_and_in_the_words(self):
+        for agent in ("builder", "reviewer"):  # Claude Code obeys the setting, Codex reads only the words
+            setting, words = read(f".claude/agents/{agent}.md").split("---\n", 2)[1:]
+            limit = re.search(r"^maxTurns: (\d+)$", setting, re.M)
+            self.assertTrue(limit and f"You have {limit[1]} steps" in words, agent)
+
     def test_claude_code_and_codex_have_the_same_agents(self):
         claude = {file.stem for file in (ROOT / ".claude/agents").glob("*.md")}
         codex = {file.stem for file in (ROOT / ".codex/agents").glob("*.toml")}
