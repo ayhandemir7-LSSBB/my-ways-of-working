@@ -63,7 +63,7 @@ class Structure(unittest.TestCase):
             self.assertLessEqual(len(read(name).splitlines()), limit, name)
 
     def test_the_limit_of_steps_is_the_same_in_the_setting_and_in_the_words(self):
-        for agent in ("builder", "reviewer"):  # Claude Code obeys the setting, Codex reads only the words
+        for agent in ("planner", "builder", "reviewer"):  # Claude Code obeys the setting, Codex reads only the words
             setting, words = read(f".claude/agents/{agent}.md").split("---\n", 2)[1:]
             limit = re.search(r"^maxTurns: (\d+)$", setting, re.M)
             self.assertTrue(limit and f"You have {limit[1]} steps" in words, agent)

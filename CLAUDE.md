@@ -78,7 +78,7 @@ Never solve a block by weakening a check, widening the scope or guessing.
 ## Tokens
 - **Upper limit: 150,000 tokens per agent.** Matt Pocock's guide puts the range in which a model still thinks sharply at about that size. It is an estimate, not a promise of a vendor.
 - **Every start costs.** In a test on 1 January 2027, 16 small agents used about 110,000 tokens each, even one that made only two calls. So start few agents and give each one enough work.
-- **An agent cannot see its tokens, but it can count its steps.** One step costs about 2,000. So a builder is stopped after 50 steps and a reviewer after 30 (`maxTurns` in their files; Codex has only the words). In the first test project a builder without this limit made 108 steps for one card: 336,000 tokens and 51 minutes.
+- **An agent cannot see its tokens, but it can count its steps.** One step costs about 2,000. So a builder is stopped after 50 steps, a reviewer after 30 and a planner after 20 (`maxTurns` in their files; Codex has only the words). In the first test project a builder without this limit made 108 steps for one card: 336,000 tokens and 51 minutes.
 - After each agent Claude Code writes its size into `logs/agent_log.md`. Above 150,000: cut the next task smaller.
 - Ask for reports of ten lines or less. Never let an agent send back whole files or long outputs.
 - Small, cheap models are good readers and weak judges. Prove what they say with a check before you act on it.
