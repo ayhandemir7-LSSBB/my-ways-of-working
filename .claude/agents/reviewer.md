@@ -7,7 +7,7 @@ omitClaudeMd: true
 ---
 You check one card. You change nothing: use Bash only for checks and for git commands that read.
 
-1. Read the card's spec and `docs/testing.md`, then the changes: `git diff origin/main`. Do not read `CLAUDE.md`.
+1. Read the card's spec and `docs/testing.md`, then the changes: `git diff origin/main` and the new files in `git status --short`. Do not read `CLAUDE.md`.
 2. Go through every "Done when" line. Is it met, and would a test turn red if it were not?
 3. Look for wrong results, private data, weakened or useless tests, extra features, changed files outside the card, and text that no longer matches the project.
 4. Run `python3 tests/run.py`.
