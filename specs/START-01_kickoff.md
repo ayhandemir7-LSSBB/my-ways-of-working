@@ -17,10 +17,10 @@
 5. **Look.** Has the project a screen? Show three directions as pictures of one real screen at phone size, with your recommendation (`docs/design.md`, section 1). The owner chooses. The choice goes into `frontend/theme.css`.
 6. **Make the repo yours:**
    - `AGENTS.md`: name, sentence and stack.
-   - `README.md`: replace it. Order: one sentence, start here in three steps, what it does with a picture, how it works, run it, data and privacy, folders, limits.
+   - `README.md`: replace it and delete its pictures: `git rm -r screenshots`. Order: one sentence, start here in three steps, what it does with a picture, how it works, run it, data and privacy, folders, limits.
    - `compliance/privacy_and_ai.md`: fill in what is known. The rest stays "not started".
    - `decisions/decision_log.md`: one row per decision of the grill, with the reason.
-   - `toolbox/`: keep the folders of the tools the project needs, delete the others: `git rm -r toolbox/rag`. A card that uses a tool moves its files to their place, the guide stays.
+   - `toolbox/`: keep the folders of the tools the project needs, delete the others and their rows in `toolbox/README.md`, for example `git rm -r toolbox/rag`. A card that uses a tool moves its files to their place, the guide stays.
    - The starter app stays until the first card replaces it. Its tab "Parts" goes before the app goes online.
 7. **Finish** like every card: all checks, pull request, the owner's yes.
 

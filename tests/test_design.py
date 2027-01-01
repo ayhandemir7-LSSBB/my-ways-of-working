@@ -5,6 +5,7 @@ Pictures of all screens are in outputs/look/ afterwards. Look at them before you
 Needs requirements-dev.txt and Google Chrome. Without them it is skipped on a computer, but never on GitHub.
 """
 import os
+import re
 import shutil
 import unittest
 from pathlib import Path
@@ -16,7 +17,8 @@ try:
 except ImportError:
     sync_playwright = None
 
-LOOK = Path(__file__).resolve().parents[1] / "outputs" / "look"
+ROOT = Path(__file__).resolve().parents[1]
+LOOK = ROOT / "outputs" / "look"
 SIZES = {"phone": dict(viewport={"width": 390, "height": 844}, has_touch=True, is_mobile=True, device_scale_factor=2),
          "laptop": dict(viewport={"width": 1280, "height": 800})}
 
@@ -65,6 +67,16 @@ MEASURE = """phone => {
 
 # nothing moves any more, so the picture and the numbers show the final state
 STILL = "document.querySelector('#app').getAnimations({subtree: true}).every(a => a.playState !== 'running')"
+
+
+class Theme(unittest.TestCase):
+    def test_colours_and_fonts_are_only_in_the_theme(self):
+        # #app is no colour, a colour has only the letters a to f
+        outside = re.compile(r"#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})\b(?![-\w])|\brgba?\(|font-family|@import|https?://fonts")
+        for file in [ROOT / "app.py", *(ROOT / "frontend").glob("*.css"), *(ROOT / "frontend").glob("*.js")]:
+            if file.name not in ("theme.css", "icons.js"):
+                with self.subTest(file.name):
+                    self.assertEqual(outside.findall(file.read_text(encoding="utf-8")), [], "Give it a name in frontend/theme.css")
 
 
 @unittest.skipUnless(sync_playwright or os.getenv("CI"), "Needs requirements-dev.txt")

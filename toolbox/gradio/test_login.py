@@ -1,9 +1,11 @@
 """The sign-in page, the cookie, and that nothing else opens without them. Goes into tests/ together with login.py."""
 import asyncio
+import os
 import re
 import unittest
 from unittest.mock import patch
 
+os.environ.setdefault("GRADIO_ANALYTICS_ENABLED", "False")  # before the import, so Gradio reports nothing
 import gradio as gr
 import httpx
 from starlette.requests import Request

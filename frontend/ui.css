@@ -4,8 +4,8 @@
 /* ---------- the page: our app fills the window, each screen scrolls inside ---------- */
 html, body { margin: 0; height: 100%; overflow: hidden; overscroll-behavior: none; }
 footer { display: none !important; }
-#app { position: fixed; inset: 0; overflow: hidden; background: var(--paper); color: var(--ink); font: 400 17px/1.45 var(--font); text-align: left;
-  color-scheme: light; -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+#app { position: fixed; inset: 0; overflow: hidden; background: var(--paper); color: var(--ink); font: 400 var(--size)/1.45 var(--font); text-align: left;
+  color-scheme: light; --shade: color-mix(in srgb, var(--ink) 10%, transparent); --shade-dark: color-mix(in srgb, var(--ink) 42%, transparent); -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
 #app, #app *, #app *::before, #app *::after { box-sizing: border-box; }
 #app [hidden] { display: none !important; }
 #app :where(h1, h2, h3, p, ul) { margin: 0; padding: 0; }
@@ -13,7 +13,7 @@ footer { display: none !important; }
 #app :where(h2) { font-size: 19px; line-height: 1.3; font-weight: 650; }
 #app :where(button, input, textarea, select) { font: inherit; color: inherit; margin: 0; }
 #app :where(button) { border: 0; background: none; padding: 0; cursor: pointer; touch-action: manipulation; }
-#app :focus-visible { outline: 3px solid #2463b5; outline-offset: 2px; }
+#app :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 #app .help { color: var(--mute); font-size: 15px; }
 #app .wrong { color: var(--bad); font-weight: 600; }
 #app .wrong:not(:empty) { padding-top: 12px; }
@@ -26,7 +26,7 @@ footer { display: none !important; }
 /* ---------- buttons: 44 px or more, the text says what happens ---------- */
 #app .button { position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 18px;
   border-radius: var(--corner); font-weight: 650; white-space: nowrap; box-shadow: inset 0 0 0 1.5px var(--ink); transition: transform .12s, background .15s; }
-#app .button.main { background: var(--ink); color: #fff; box-shadow: none; }          /* one per screen */
+#app .button.main { background: var(--ink); color: var(--on-ink); box-shadow: none; }     /* one per screen */
 #app .button.quiet { box-shadow: none; text-decoration: underline; text-underline-offset: 4px; padding: 0 8px; }
 #app .button.wide { width: 100%; }
 #app .button:active { transform: scale(.975); }
@@ -41,45 +41,45 @@ footer { display: none !important; }
 /* deleting: hold the button. Letting go early changes nothing */
 #app .hold { position: relative; overflow: hidden; min-height: 48px; width: 100%; border-radius: var(--corner); box-shadow: inset 0 0 0 1.5px var(--bad); color: var(--bad);
   font-weight: 650; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-#app .hold em { position: absolute; inset: 0; display: grid; place-items: center; font-style: normal; background: var(--bad); color: #fff; clip-path: inset(0 100% 0 0); transition: clip-path .16s ease-out; }
+#app .hold em { position: absolute; inset: 0; display: grid; place-items: center; font-style: normal; background: var(--bad); color: var(--card); clip-path: inset(0 100% 0 0); transition: clip-path .16s ease-out; }
 #app .hold.on em { clip-path: inset(0); transition: clip-path .9s linear; }
 #app .hold.done em { clip-path: inset(0); }
 
 /* ---------- one choice out of a few: the pill glides to it ---------- */
-#app .pills { position: relative; display: flex; isolation: isolate; padding: 4px; border-radius: 26px; background: #e2e8e6; overflow-x: auto; scrollbar-width: none; }
+#app .pills { position: relative; display: flex; isolation: isolate; padding: 4px; border-radius: var(--corner-pill); background: var(--track); overflow-x: auto; scrollbar-width: none; }
 #app .pills button { position: relative; z-index: 1; flex: 1 0 auto; min-height: 44px; padding: 0 14px; font-weight: 600; color: var(--mute); white-space: nowrap; }
 #app .pills button:is([aria-pressed=true], [aria-current]) { color: var(--ink); }
-#app .pills > i { position: absolute; z-index: 0; left: 0; top: 0; border-radius: 22px; background: var(--card); box-shadow: 0 1px 3px #0002; transition: transform .26s cubic-bezier(.22, .8, .25, 1), width .26s cubic-bezier(.22, .8, .25, 1); }
+#app .pills > i { position: absolute; z-index: 0; left: 0; top: 0; border-radius: calc(var(--corner-pill) - 4px); background: var(--card); box-shadow: 0 1px 3px var(--shade); transition: transform .26s cubic-bezier(.22, .8, .25, 1), width .26s cubic-bezier(.22, .8, .25, 1); }
 /* the screens: floating tabs at the bottom of a phone, a menu on the left of a laptop */
 #app .nav { position: absolute; z-index: 4; left: 50%; transform: translateX(-50%); bottom: calc(14px + env(safe-area-inset-bottom)); max-width: calc(100% - 24px);
-  background: var(--card); box-shadow: 0 10px 28px -10px #1b293099; }
+  background: var(--card); box-shadow: 0 10px 28px -10px var(--shade-dark); }
 #app .nav button { min-width: 84px; min-height: 52px; display: grid; justify-items: center; align-content: center; gap: 1px; font-size: 14px; line-height: 17px; }
 #app .nav > i { background: var(--accent-soft); box-shadow: none; }
 
 /* ---------- switch, fields, search ---------- */
 #app .switch { display: flex; align-items: center; justify-content: space-between; gap: 14px; width: 100%; min-height: 48px; text-align: left; font-weight: 500; }
-#app .switch i { position: relative; flex: none; width: 52px; height: 32px; border-radius: 16px; background: #a8b5b1; transition: background .2s; }
-#app .switch b { position: absolute; left: 3px; top: 3px; width: 26px; height: 26px; border-radius: 13px; background: #fff; transition: translate .3s cubic-bezier(.3, 1.3, .5, 1); }
+#app .switch i { position: relative; flex: none; width: 52px; height: 32px; border-radius: 16px; background: var(--edge); transition: background .2s; }
+#app .switch b { position: absolute; left: 3px; top: 3px; width: 26px; height: 26px; border-radius: 13px; background: var(--card); transition: translate .3s cubic-bezier(.3, 1.3, .5, 1); }
 #app .switch[aria-checked=true] i { background: var(--accent); }
 #app .switch[aria-checked=true] b { translate: 20px 0; }
 #app .field { display: block; }
 #app .field > span { display: block; margin-bottom: 4px; color: var(--mute); font-size: 15px; font-weight: 550; }
-#app .field :is(input, textarea, select) { display: block; width: 100%; min-height: 48px; padding: 10px 14px; border: 1.5px solid #8a9995; border-radius: var(--corner); background: var(--card);
-  font-size: 17px; }                                                                /* below 16 px an iPhone zooms in and stays there */
+#app .field :is(input, textarea, select) { display: block; width: 100%; min-height: 48px; padding: 10px 14px; border: 1.5px solid var(--edge); border-radius: var(--corner); background: var(--card);
+  font-size: max(16px, var(--size)); }                                              /* below 16 px an iPhone zooms in and stays there */
 #app .field textarea { min-height: 104px; resize: vertical; }
-#app .field :is(input, textarea, select):focus-visible { outline: 0; border-color: #2463b5; box-shadow: 0 0 0 3px #2463b533; }
-#app ::placeholder { color: #66767e; opacity: 1; }
+#app .field :is(input, textarea, select):focus-visible { outline: 0; border-color: var(--focus); box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 20%, transparent); }
+#app ::placeholder { color: var(--mute); opacity: 1; }
 #app .head > .search { margin-left: auto; }
 #app .search { flex: none; display: flex; align-items: center; gap: 8px; width: 48px; height: 48px; padding: 0; border-radius: 24px; background: var(--card); box-shadow: inset 0 0 0 1.5px var(--line); overflow: hidden; transition: width .26s cubic-bezier(.22, .8, .25, 1); }
 #app .search .round { margin: 0 2px; }
-#app .search input { flex: 1; min-width: 0; height: 46px; border: 0; background: none; padding: 0 14px 0 0; font-size: 17px; visibility: hidden; }
+#app .search input { flex: 1; min-width: 0; height: 46px; border: 0; background: none; padding: 0 14px 0 0; font-size: max(16px, var(--size)); visibility: hidden; }
 #app .search.open { flex-shrink: 1; width: 100%; box-shadow: inset 0 0 0 1.5px var(--ink); }
 #app .search.open input { visibility: visible; }
 #app .search input:focus-visible { outline: 0; }
 
 /* ---------- cards, lists, empty and waiting ---------- */
-#app .card { padding: 16px; border-radius: 16px; background: var(--card); box-shadow: 0 0 0 1px var(--line); }
-#app .item { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 8px 4px 8px 16px; border-radius: 16px; background: var(--card); box-shadow: 0 0 0 1px var(--line); }
+#app .card { padding: 16px; border-radius: var(--corner-card); background: var(--card); box-shadow: 0 0 0 1px var(--line); }
+#app .item { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 8px 4px 8px 16px; border-radius: var(--corner-card); background: var(--card); box-shadow: 0 0 0 1px var(--line); }
 #app .item > div { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 #app .item b { display: block; font-weight: 650; }
 #app .guide ol { margin: 10px 0; padding-left: 22px; }
@@ -91,43 +91,43 @@ footer { display: none !important; }
 #app details.card > summary::after { content: ""; width: 9px; height: 9px; margin: -4px 4px 0; border: solid var(--mute); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .2s; }
 #app details.card[open] > summary::after { margin-top: 5px; transform: rotate(225deg); }
 #app details.card[open] { padding-bottom: 16px; }
-#app .empty { display: grid; gap: 12px; justify-items: start; padding: 28px 18px; border-radius: 16px; border: 1.5px dashed #8a9995; }
+#app .empty { display: grid; gap: 12px; justify-items: start; padding: 28px 18px; border-radius: var(--corner-card); border: 1.5px dashed var(--edge); }
 #app .waiting { display: grid; gap: 12px; }
-#app .waiting i { height: 64px; border-radius: 16px; background: #dfe6e3; animation: app-wait 1s ease-in-out infinite alternate; }
+#app .waiting i { height: 64px; border-radius: var(--corner-card); background: var(--track); animation: app-wait 1s ease-in-out infinite alternate; }
 @keyframes app-wait { to { opacity: .45; } }
 
 /* ---------- a job that takes a while: named steps, never a bare spinner ---------- */
-#app .steps { padding: 18px; border-radius: 16px; background: var(--card); box-shadow: 0 0 0 1px var(--line); }
-#app .steps .bar { height: 8px; margin: 10px 0 14px; border-radius: 4px; background: #e2e8e6; overflow: hidden; }
+#app .steps { padding: 18px; border-radius: var(--corner-card); background: var(--card); box-shadow: 0 0 0 1px var(--line); }
+#app .steps .bar { height: 8px; margin: 10px 0 14px; border-radius: 4px; background: var(--track); overflow: hidden; }
 #app .steps .bar i { display: block; height: 100%; border-radius: 4px; background: var(--accent); transform-origin: left; transform: scaleX(0); transition: transform .35s ease-out; }
 #app .steps li { display: flex; align-items: center; gap: 12px; min-height: 40px; color: var(--mute); list-style: none; }
-#app .steps li::before { content: ""; flex: none; width: 22px; height: 22px; border-radius: 50%; box-shadow: inset 0 0 0 2px #a8b5b1; }
+#app .steps li::before { content: ""; flex: none; width: 22px; height: 22px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--edge); }
 #app .steps li.now { color: var(--ink); font-weight: 650; }
 #app .steps li.now::before { box-shadow: none; border: 3px solid var(--accent-soft); border-top-color: var(--accent); animation: app-turn .8s linear infinite; }
 #app .steps li.ok { color: var(--ink); }
-#app .steps li.ok::before { content: "✓"; display: grid; place-items: center; background: var(--good); color: #fff; font-size: 14px; font-weight: 700; box-shadow: none; }
-#app .steps li.stop::before { content: "!"; display: grid; place-items: center; background: var(--bad); color: #fff; font-size: 14px; font-weight: 700; box-shadow: none; animation: none; border: 0; }
+#app .steps li.ok::before { content: "✓"; display: grid; place-items: center; background: var(--good); color: var(--card); font-size: 14px; font-weight: 700; box-shadow: none; }
+#app .steps li.stop::before { content: "!"; display: grid; place-items: center; background: var(--bad); color: var(--card); font-size: 14px; font-weight: 700; box-shadow: none; animation: none; border: 0; }
 #app .steps.small { padding: 10px 14px; } #app .steps.small ul, #app .steps.small h2 { display: none; } #app .steps.small .bar { margin: 6px 0 0; height: 5px; }
 @keyframes app-turn { to { transform: rotate(1turn); } }
 
 /* ---------- menu, sheet, notice ---------- */
-#app .menu { position: absolute; z-index: 10; min-width: 180px; padding: 6px; border-radius: 16px; background: var(--card); box-shadow: 0 16px 40px -12px #1b293099, 0 0 0 1px #1b293014; opacity: 0; transform: scale(.4); transition: transform .2s cubic-bezier(.22, .9, .25, 1.08), opacity .12s; }
+#app .menu { position: absolute; z-index: 10; min-width: 180px; padding: 6px; border-radius: var(--corner-card); background: var(--card); box-shadow: 0 16px 40px -12px var(--shade-dark), 0 0 0 1px var(--shade); opacity: 0; transform: scale(.4); transition: transform .2s cubic-bezier(.22, .9, .25, 1.08), opacity .12s; }
 #app .menu.open { opacity: 1; transform: none; }
-#app .menu button { display: block; width: 100%; min-height: 46px; padding: 0 14px; border-radius: 10px; text-align: left; font-weight: 550; }
+#app .menu button { display: block; width: 100%; min-height: 46px; padding: 0 14px; border-radius: calc(var(--corner-card) - 6px); text-align: left; font-weight: 550; }
 #app .menu button.bad { color: var(--bad); }
-#app .shade { position: absolute; inset: 0; z-index: 7; background: #1b293066; opacity: 0; transition: opacity .2s; }
+#app .shade { position: absolute; inset: 0; z-index: 7; background: var(--shade-dark); opacity: 0; transition: opacity .2s; }
 #app .shade.open { opacity: 1; }
 #app .sheet { position: absolute; z-index: 8; left: 50%; bottom: 0; width: min(100%, 520px); max-height: calc(100% - 28px); overflow-y: auto; padding: 8px 18px calc(18px + env(safe-area-inset-bottom));
-  border-radius: 22px 22px 0 0; background: var(--card); transform: translate(-50%, 102%); transition: transform .26s cubic-bezier(.22, .8, .25, 1), opacity .2s; }
+  border-radius: calc(var(--corner-card) * 1.4) calc(var(--corner-card) * 1.4) 0 0; background: var(--card); transform: translate(-50%, 102%); transition: transform .26s cubic-bezier(.22, .8, .25, 1), opacity .2s; }
 #app .sheet.open { transform: translate(-50%); }
 #app .sheet:focus { outline: 0; }
 #app .sheet header { display: flex; align-items: center; justify-content: space-between; min-height: 52px; }
 #app .sheet .body > * + * { margin-top: 14px; }
-#app .notice { position: absolute; z-index: 11; left: 50%; transform: translateX(-50%); bottom: calc(92px + env(safe-area-inset-bottom)); width: max-content; max-width: calc(100% - 36px); padding: 13px 18px; border-radius: var(--corner); background: var(--ink); color: #fff; font-weight: 550; }
+#app .notice { position: absolute; z-index: 11; left: 50%; transform: translateX(-50%); bottom: calc(92px + env(safe-area-inset-bottom)); width: max-content; max-width: calc(100% - 36px); padding: 13px 18px; border-radius: var(--corner); background: var(--ink); color: var(--on-ink); font-weight: 550; }
 
 @media (hover: hover) and (pointer: fine) {
-  #app .button:not(.main, :disabled):hover, #app .round:hover, #app .menu button:hover { background: #e6ecea; }
-  #app .button.main:hover { background: #31434c; }
+  #app .button:not(.main, :disabled):hover, #app .round:hover, #app .menu button:hover { background: var(--track); }
+  #app .button.main:hover { background: color-mix(in srgb, var(--ink) 86%, var(--card)); }
 }
 
 /* on a phone the open search takes the place of the title */
@@ -136,12 +136,12 @@ footer { display: none !important; }
 /* ---------- laptop: menu on the left, two columns, the sheet in the middle ---------- */
 @media (min-width: 1000px) {
   #app .screen { left: 216px; padding: 28px max(36px, calc(50% - 480px)) 48px; }
-  #app .nav { left: 20px; top: 28px; bottom: auto; transform: none; width: 176px; flex-direction: column; border-radius: 20px; }
+  #app .nav { left: 20px; top: 28px; bottom: auto; transform: none; width: 176px; flex-direction: column; border-radius: calc(var(--corner-pill) * .8); }
   #app .nav button { display: flex; align-items: center; justify-content: flex-start; gap: 10px; min-height: 48px; font-size: 16px; }
-  #app .nav > i { border-radius: 16px; }
+  #app .nav > i { border-radius: calc(var(--corner-pill) * .8 - 4px); }
   #app .columns { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }                  /* boxes side by side end at the same height */
   #app .columns > * + * { margin-top: 0; }
-  #app .sheet { top: 50%; bottom: auto; width: 460px; max-height: calc(100% - 48px); padding: 12px 24px 24px; border-radius: 22px; opacity: 0; transform: translate(-50%, -46%) scale(.97); box-shadow: 0 30px 60px -20px #1b293099; }
+  #app .sheet { top: 50%; bottom: auto; width: 460px; max-height: calc(100% - 48px); padding: 12px 24px 24px; border-radius: calc(var(--corner-card) * 1.4); opacity: 0; transform: translate(-50%, -46%) scale(.97); box-shadow: 0 30px 60px -20px var(--shade-dark); }
   #app .sheet.open { opacity: 1; transform: translate(-50%, -50%); }
   #app .notice { bottom: 32px; }
 }

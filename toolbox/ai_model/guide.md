@@ -16,7 +16,7 @@ except ai.AiOff as why:
 ```
 
 ## At the kick-off
-Look up the current models and prices on the page of the provider. Write model, price and day into the decision log and `.env.example`. Start with a small model: a better prompt often helps more than a bigger model, and [evaluation](../evaluation/guide.md) shows which.
+Look up the current models and prices on the page of the provider. Write model, price and day into the decision log and `.env.example`. Start with a small model: a better prompt often helps more than a bigger model, and `toolbox/evaluation` shows which.
 
 ## Rules that proved themselves
 - **Fixed fields.** A list of allowed words is safer than free text. The model fills the fields in their order, so a field about the whole comes last.

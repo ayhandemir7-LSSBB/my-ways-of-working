@@ -2,10 +2,10 @@
 
 | You need | Take |
 | --- | --- |
-| One question and one answer | Neither. `ask()` from [ai_model](../ai_model/guide.md) is enough |
+| One question and one answer | Neither. `ask()` from `toolbox/ai_model` is enough |
 | Known steps, with a way back, a memory or a person in the middle | `graph.py` (LangGraph) |
 | The model has to choose between tools, and nobody knows the order before | `agent.py` (LangChain) |
-| Steps between mail, tables and chats, and others want to see the way | [n8n](../n8n/guide.md) |
+| Steps between mail, tables and chats, and others want to see the way | `toolbox/n8n` |
 
 | File | Goes to | Packages |
 | --- | --- | --- |

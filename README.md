@@ -1,16 +1,171 @@
 # My ways of working
 
-**One starting point for every project: the same rules, folders, boards and AI agents. For Claude Code, Codex and other AI tools.**
+**The starting point for all my projects: my rules, my design style, my tools and a small team of AI agents, in one repo that you can copy.**
 
-Made for me and my friends, for personal use.
+For Claude Code, Codex and other AI tools. Made for me and my friends, for personal use.
 
-## New project in 3 steps
-1. Click **Use this template** at the top of this page, then **Create a new repository**.
-2. Open the new repo in Claude Code or Codex and say yes when it asks whether you trust the folder. In Codex also type `/hooks` and trust the hooks. Without this the guard is off.
-3. Say: **Do card START-01.** One sentence about your idea is enough. The AI asks until everything is clear. Then it writes the plan, the cards and the README of your project.
+<img src="screenshots/overview.png" width="520" alt="The way from the idea to the app. You say one sentence, the AI asks. You say yes to the plan and choose a look, the AI plans, builds and checks. You look at the result, the AI merges. You put it online.">
+
+## What this is
+A template. You copy it, say your idea in one sentence, and the AI asks, plans, builds and checks. It knows from the first minute:
+
+| | |
+| --- | --- |
+| **How I work** | One board, small cards, a supervisor with planner, builder and reviewer |
+| **How my apps look** | Phone first, buttons of the same size, simple words, always light |
+| **My tools** | Gradio, n8n, LangGraph, LangSmith, notebooks, Airtable, Neon, Notion, Render and more, each with a short guide and ready files |
+| **What must never happen** | A guard stops agents that read keys, change main or delete folders |
+
+## Why I made it
+I build a lot of apps. With every new one I explained the same things again: it has to fit on the phone, the buttons belong on one line, test it before you say "done", never touch main. That cost hours, and the first version never had my style. Now every project starts with all of it.
+
+## How it was made
+On 1 January 2027, together with Claude, from my own finished projects and not from a book:
+
+1. **Measure.** Where did my agents waste time and computing power in [Career Desk](https://github.com/ayhandemir7-LSSBB/CareerDesk)? The checks for a small change went from 27 seconds to 1 to 5.
+2. **Test the tests.** Put mistakes into the code on purpose and see which tests notice them.
+3. **Collect my style.** Read the rules, screens, workflows, notebooks and decisions of my projects, and the corrections I had to repeat.
+4. **Build and try.** The ready programs, notebooks and workflows all ran before they came in here. Every rule that can be measured has a check.
+
+| Counted | |
+| --- | --- |
+| My projects that went in | 14, with 902 files |
+| Test runs and deploys measured | 193 and 66 |
+| Mistakes put in on purpose | 3,429 in Career Desk, 171 in this repo |
+| Tools | 14 guides and 22 ready files. The workflow ran in a real n8n, the database on a real Postgres |
+| Tokens for judging the tests | 1.76 million, by 16 small agents |
+| Tokens for the style and the tools | 18.7 million. 97% of them were the same text, read again with every step |
+
+The tokens of the other parts were not counted. What the numbers taught me is now a rule: few agents, short tasks and a fresh session for every card.
+
+---
+
+## Start in 3 steps
+
+### 1. Copy it
+Open **[Use this template](https://github.com/ayhandemir7-LSSBB/my-ways-of-working/generate)** and type a name. You have to be signed in to GitHub.
+
+<img src="screenshots/start.png" width="520" alt="On GitHub: the green button Use this template with Create a new repository, and the field for the name with the example news-in-two-minutes.">
+
+### 2. Open it and say yes
+Open the new repo in Claude Code or Codex and trust the folder. In Codex also type `/hooks` and trust the hooks. Without this the guard is off.
+
+<img src="screenshots/trust.png" width="520" alt="Claude Code asks: Trust this folder? The answer is yes. Then the first sentence: Do card START-01, my idea is an app that reads me the news in two minutes.">
+
+### 3. Say your idea
+One sentence is enough. Three examples:
+
+> Do card START-01. My idea: an app that reads me the news in two minutes.
+
+> Do card START-01. My idea: an n8n flow that sorts the mails of our sports club and writes a draft for each answer.
+
+> Do card START-01. My idea: find out which of our three channels brings the cheapest orders. I have a CSV file.
+
+---
+
+## One example from the idea to the app
+The news app is invented. The screens are real, built with the parts of this repo.
+
+### First it asks
+Every question comes with a suggested answer. So "yes" is mostly enough, and nothing is silently assumed.
+
+<img src="screenshots/questions.png" width="520" alt="Example talk. The AI asks who uses the app, where the news come from and what the first version leaves out, each time with a suggestion. The person answers yes, yes but also one from Berlin, yes, and go.">
+
+### Then you choose the look
+Each app gets its own face. Before anything is built you see three directions as pictures. Your choice changes one single file.
+
+<img src="screenshots/looks.png" width="520" alt="The same screen in three looks: Newspaper, strict and quiet. Morning coffee, warm and round. Timetable, exact and fast.">
+
+### The plan is on the board
+Small cards, one after the other. A new wish becomes a new card and never slips into the one that is being built.
+
+<img src="screenshots/board.png" width="520" alt="Example board with four cards: three feeds is done, the short version is in review, read it to me is in progress, save an article is to do.">
+
+### The team works
+You talk only to the supervisor. The others get short tasks and write short messages.
+
+<img src="screenshots/team.png" width="520" alt="The supervisor gives out the work. The planner plans big cards, the builder builds one task, the reviewer checks it. Below are three short example messages between them.">
+
+### You look and say yes
+Each card ends as a pull request: what changed, how it was checked, what could go wrong, and the way back. Green means that all checks have passed. You say "yes", and the AI merges.
+
+<!-- picture of the pull request -->
+
+### What you can say on the way
+
+| You want to | Say |
+| --- | --- |
+| Go on | Do card NEWS-02 |
+| Know where we are | What is open? |
+| Change something | On the phone the button is too far up |
+| Talk first | First I want to discuss |
+| Take something back | Undo NEWS-02 |
+| Put it online | Do we need a deploy? |
+
+---
+
+## The style is built in
+A new app looks and works like this from the first minute, on the phone and on the laptop:
+
+<img src="screenshots/style.png" width="520" alt="Real screens of the starter app. On the phone: buttons of the same size, a form that comes up from the bottom, a waiting screen with real steps. Below the same app on a laptop with two columns.">
+
+- Nothing is wider than the screen. Everything you can tap is at least 44 px high. Fields never make an iPhone zoom in.
+- One main button per screen. Buttons of one row have the same size, boxes side by side end on one line.
+- Waiting shows real steps, deleting needs a longer press, a problem says what to do next.
+- A check opens **every** screen as phone and as laptop, measures all this and saves the pictures.
+
+All rules: [docs/design.md](docs/design.md). All parts: start the app and open the tab "Parts".
+
+## The tools are ready
+
+<img src="screenshots/n8n.png" width="520" alt="The ready n8n workflow on its canvas: request from the app, check of the input, model, check by code, reply, log.">
+
+| For | Tools with a guide |
+| --- | --- |
+| Screens | [Gradio](toolbox/gradio/guide.md), with a tested sign-in |
+| AI | [One door to a model](toolbox/ai_model/guide.md) with a monthly limit, [LangGraph and LangChain](toolbox/langgraph/guide.md), [answers from documents](toolbox/rag/guide.md), [evaluation with LangSmith](toolbox/evaluation/guide.md) |
+| Connect apps | [n8n](toolbox/n8n/guide.md), [Airtable](toolbox/airtable/guide.md), [Notion](toolbox/notion/guide.md) |
+| Work with data | [VS Code and notebooks](toolbox/notebooks/guide.md), [analysis and Tableau](toolbox/analysis/guide.md), [Neon](toolbox/neon/guide.md) |
+| Put it online | [Render and Docker](toolbox/docker_render/guide.md), [demo page](toolbox/demo_page/guide.md) |
+| Show it | [README, slides, video](toolbox/presenting/guide.md) |
+
+Which one for what? [toolbox/README.md](toolbox/README.md) says it in one table. Your project keeps only the tools it uses.
+
+## The guard
+A small program reads the commands of the agents before they run:
+
+<img src="screenshots/guard.png" width="520" alt="Real answers of the guard. Reading .env, pushing to main and deleting the folder backend are blocked, each with the reason.">
+
+Before a merge Claude Code asks you. Codex cannot ask there, so you merge on GitHub. The guard is a seatbelt, not a wall: it stops accidents, not somebody who wants to get around it.
+
+---
+
+## Where to find what
+
+| I want to see | Look here |
+| --- | --- |
+| What is open, in work and done | [board.md](board.md) |
+| What the agents tell each other | [logs/messages.md](logs/messages.md) |
+| What was decided and why | [decisions/decision_log.md](decisions/decision_log.md) |
+| The rules for every AI tool, and all folders | [AGENTS.md](AGENTS.md) |
+| How the supervisor runs the team | [CLAUDE.md](CLAUDE.md) |
+| How we design, write code and test | [design](docs/design.md), [coding](docs/coding.md), [testing](docs/testing.md) |
+| What saves time, computing power and tokens | [docs/performance.md](docs/performance.md) |
+| Privacy and AI rules, to fill in | [compliance/privacy_and_ai.md](compliance/privacy_and_ai.md) |
+
+## Words used here
+
+| Word | Means |
+| --- | --- |
+| Card | One small piece of work with a page that says when it is done |
+| Branch | A copy to work on, so that the real version stays as it is |
+| Pull request | "This is finished, please look at it" |
+| Merge | The work goes into the real version, called main |
+| Deploy | The new version goes online |
+| Token | A piece of text an AI reads or writes. Tokens cost money and attention |
 
 ## Once per computer
-The interview and the planning use the skills of [Matt Pocock](https://github.com/mattpocock/skills). Everyone installs them from there:
+The questions and the planning use the skills of [Matt Pocock](https://github.com/mattpocock/skills). Everyone installs them from there:
 
 ```bash
 # Claude Code
@@ -21,55 +176,7 @@ codex plugin marketplace add mattpocock/skills
 codex plugin add mattpocock-skills@mattpocock
 ```
 
-You do not need his setup skill. `docs/agents/` already connects the skills to the board, the specs and the decision log. Without the skills it works too: then the AI asks the same way by itself.
-
-## How it works
-
-```mermaid
-flowchart TD
-    idea([Your idea]) --> grill[Grill: questions with suggested answers]
-    grill --> plan[A spec and small cards on the board]
-    plan --> yes1{Your yes}
-    yes1 --> size[The supervisor sizes the next card]
-    size -->|tiny| self[Does it itself]
-    size -->|normal| builder[Builder]
-    size -->|big| planner[Planner writes short tasks]
-    planner --> builder
-    builder --> reviewer[Reviewer checks it against the spec]
-    self --> pr[Pull request with checks on GitHub]
-    reviewer --> pr
-    pr --> yes2{Your yes}
-    yes2 --> merge([Merge, then the next card])
-```
-
-| Who | Does |
-| --- | --- |
-| You, the owner | Decide, approve, merge, deploy |
-| Supervisor, the AI you talk to | Gives out the work, unblocks the others, reports to you |
-| Planner | Plans a big card with the fewest agents and the fewest tokens |
-| Builder | Builds one short task |
-| Reviewer | Checks the result, changes nothing |
-
-## What you find where
-
-| I want to see | Look here |
-| --- | --- |
-| What is open, in work and done | [board.md](board.md) |
-| What the agents tell each other | [logs/messages.md](logs/messages.md) |
-| What was decided and why | [decisions/decision_log.md](decisions/decision_log.md) |
-| The rules for every AI tool, and all folders | [AGENTS.md](AGENTS.md) |
-| How the supervisor runs the team | [CLAUDE.md](CLAUDE.md) |
-| How we write code | [docs/coding.md](docs/coding.md) |
-| How we test | [docs/testing.md](docs/testing.md) |
-| What saves time, computing power and tokens | [docs/performance.md](docs/performance.md) |
-
-## What the guard stops
-A small program checks the commands of the agents before they run. It stops:
-- reading or changing `.env`, the file with your keys,
-- commits and pushes to main, and everything that overwrites or deletes something on GitHub,
-- deleting whole folders and throwing away work that is not committed yet.
-
-Before a merge Claude Code asks you. Codex cannot ask there, so you merge on GitHub. The guard is a seatbelt, not a wall: it stops accidents, not somebody who wants to get around it.
+You do not need his setup skill. `docs/agents/` already connects the skills to the board, the specs and the decision log. Without the skills the AI asks the same way by itself.
 
 ## Existing project
 Open your project in Claude Code or Codex and paste this:
@@ -78,14 +185,16 @@ Open your project in Claude Code or Codex and paste this:
 
 The AI then works like this:
 1. Start the branch `setup/ways-of-working`. Main stays as it is.
-2. Copy `AGENTS.md`, `CLAUDE.md`, `board.md`, `.claude/`, `.codex/`, `.github/`, `docs/`, `logs/`, `decisions/`, `compliance/`, and from `tests/` everything except `test_app.py`. Leave out the README, the starter app and card START-01.
+2. Copy `AGENTS.md`, `CLAUDE.md`, `board.md`, `.claude/`, `.codex/`, `.github/`, `.vscode/`, `docs/`, `logs/`, `decisions/`, `compliance/`, and from `tests/` everything except `test_app.py` and `test_design.py`. From `toolbox/` only the tools that the project uses. Leave out the README with its pictures, the starter app and card START-01.
 3. Keep every file the project already has. If both have the same file, show the owner the difference and wait for the decision. The old rules of the project win until then.
 4. Move and change no code. Add the folders of the project to the table in `AGENTS.md`.
 5. Fill in project, stack and commands from what is there, and fit `.github/workflows/tests.yml` to the packages of the project. Put the open work on the board, one spec per card.
-6. Add the missing lines to `.gitignore`. Run the old and the new checks, then open a pull request.
+6. The look of the app stays. Does the owner want the new building blocks? Then that is a card of its own, with `frontend/` and `test_design.py`.
+7. Add the missing lines to `.gitignore`. Run the old and the new checks, then open a pull request.
 
 ## Limits
 - Your project gets a copy. Later improvements here do not reach it by themselves.
-- Tested on Linux and with the Python version of a Mac. Not tested on Windows.
+- Tested on Linux, with the Python version of a Mac and with Chrome. Not tested on Windows and not in Codex itself.
+- The ready files ran with played answers of OpenAI, LangSmith and Airtable, not with the real services. The Docker file was not built as a whole, and `render.yaml` was not used on Render in this form.
 - Other AI tools follow the rules if they read `AGENTS.md`. The agents, the guard and the automatic log work only in Claude Code and Codex.
 - The automatic log stays on your computer, because a repo can be public.
