@@ -16,7 +16,7 @@ from pathlib import Path
 import app
 
 try:
-    from playwright.sync_api import Error, sync_playwright
+    from playwright.sync_api import Error, expect, sync_playwright
 except ImportError:
     sync_playwright = None
 
@@ -45,6 +45,7 @@ MEASURE = """phone => {
     const box = n.getBoundingClientRect(), field = n.matches('input, textarea, select');
     if (phone && box.height < 43.5) problems.push(name(n) + ' is ' + Math.round(box.height) + ' px high, it needs 44');
     if (field && parseFloat(getComputedStyle(n).fontSize) < 16) problems.push(name(n) + ' has text below 16 px, an iPhone zooms in');
+    if (['date', 'time', 'month'].includes(n.type) && getComputedStyle(n).appearance !== 'none') problems.push(name(n) + ' needs "appearance: none", else it is wider than its box on an iPhone');
     if (!field && !n.innerText.trim() && !n.ariaLabel) problems.push('A button has no name');
     if (field && !n.labels?.length && !n.ariaLabel) problems.push(name(n) + ' is a field without a name above it');
   }
@@ -110,7 +111,7 @@ class Parts(InBrowser):
         view = window.new_page()
         view.clock.install()  # the time moves only when a check says so
         style, parts = app.read("theme.css", "ui.css"), app.read("icons.js", "ui.js")
-        view.set_content(f"<style>{style}</style><div id=app><section class=screen></section></div><script>window.log = [];"
+        view.set_content(f"{app.VIEWPORT}<style>{style}</style><div id=app><section class=screen></section></div><script>window.log = [];"
                          f"const element = document.body, server = {{command: async () => ({{error: 'Please try tomorrow.'}})}};"
                          f"{parts};const view = $('.screen');{script}</script>")
         return view
@@ -153,6 +154,25 @@ class Parts(InBrowser):
                          visualViewport.dispatchEvent(new Event('resize'))""")
         view.wait_for_function(STILL)
         self.assertLessEqual(view.evaluate("$('.sheet').getBoundingClientRect().bottom"), 500)
+
+    def test_a_form_saves_once_and_shows_its_problem(self):
+        view = self.open("""sheet('New', (body, { close, wrong }) => {
+            body.innerHTML = '<label class="field"><span>Name</span><input></label>'.repeat(12) + '<div class="row"><label class="field"><span>Day</span><input type="date"></label><label class="field"><span>Time</span><input type="time"></label></div>';
+            body.prepend(button('Save', 'main', box => attempt(box, async () => { log.push('tap'); if (log.length < 2) throw new Error('Please write down a name.'); close(); }, wrong)));
+        });""")
+        save = view.get_by_role("button", name="Save")
+        view.clock.run_for(1000)
+        self.assertEqual(view.evaluate(MEASURE, True), [])
+        save.click()
+        problem = view.locator(".sheet .wrong")
+        expect(problem).to_have_text("Please write down a name.")
+        expect(problem).to_be_in_viewport()  # it stands below twelve fields
+        view.evaluate("document.querySelector('.sheet .main').click()")
+        view.evaluate("document.querySelector('.sheet .main').focus()")
+        view.keyboard.press("Enter")  # the form is on its way out, a second tap changes nothing
+        view.clock.run_for(1000)
+        self.assertEqual(view.evaluate("log.length"), 2)
+        expect(view.locator(".sheet")).to_have_count(0)
 
     def test_a_tap_on_the_next_row_opens_its_menu(self):
         view = self.open("""for (const n of ['A', 'B']) { const box = button(n, '', () => menu(box, [['Change ' + n, () => {}]])); view.append(box); }""")

@@ -69,6 +69,8 @@ footer { display: none !important; }
 #app .field :is(input, textarea, select) { display: block; width: 100%; min-height: 48px; padding: 10px 14px; border: 1.5px solid var(--edge); border-radius: var(--corner); background: var(--card);
   font-size: max(16px, var(--size)); }                                              /* below 16 px an iPhone zooms in and stays there */
 #app .field textarea { min-height: 104px; resize: vertical; }
+#app .field input:is([type=date], [type=time], [type=month]) { appearance: none; min-width: 0; }   /* else an iPhone makes it wider than its box */
+#app .field ::-webkit-date-and-time-value { text-align: left; }                   /* an iPhone puts the day in the middle */
 #app .field :is(input, textarea, select):focus-visible { outline: 0; border-color: var(--focus); box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 20%, transparent); }
 #app ::placeholder { color: var(--mute); opacity: 1; }
 #app .head > .search { margin-left: auto; }
