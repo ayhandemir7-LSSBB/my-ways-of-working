@@ -38,7 +38,7 @@ Looked up on 1 January 2027. Older than three months? Look again before you plan
 | [n8n](n8n/guide.md) | On your own computer or server, without a limit | From 20 € a month, paid for a year, for 2,500 runs | [n8n.io](https://n8n.io/pricing) |
 | [airtable](airtable/guide.md) | 1,000 rows in a base and 1,000 requests of your code a month | 20 $ a month for each person, paid for a year | [airtable.com](https://airtable.com/pricing) |
 | [notion](notion/guide.md) | For one person. New workspaces have a limit of 5,000 blocks, with two or more people 1,000 | From 10 $ a month for each person | [notion.com](https://www.notion.com/pricing) |
-| [ai_model](ai_model/guide.md) | | GPT-6 Luna of OpenAI, the small one: 0.10 $ for a million tokens in, 0.50 $ out | [openai.com](https://developers.openai.com/api/docs/models) |
+| [ai_model](ai_model/guide.md) | | GPT-6 Luna of OpenAI, the standard here: 0.10 $ for a million tokens in, 0.50 $ out | [openai.com](https://developers.openai.com/api/docs/models/gpt-6-luna) |
 | [rag](rag/guide.md) | Pinecone: 2 GB | 20 $ a month | [pinecone.io](https://www.pinecone.io/pricing/) |
 | [evaluation](evaluation/guide.md) | LangSmith: one person, 5,000 traces a month | 39 $ a month for each person | [langchain.com](https://www.langchain.com/pricing) |
 

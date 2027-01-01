@@ -26,6 +26,7 @@ Both go into `n8n/` of your repo. They ran in n8n 2.50 on 1 January 2027, with a
 | Every run has a reference, `RUN-` and its number, in the reply and in the log | "It did not work" becomes one click |
 | Three tries with three seconds for every node that calls a service | A short break of a service does not stop the run |
 | Nodes that must work stop the run. Nodes that may fail go on ("Continue") | A hard failure reaches the error handler, a soft one stays small |
+| The model is GPT-6 Luna with **Model Supports Reasoning** on and **Reasoning Effort** low. No temperature | OpenAI refuses a temperature when the model thinks. Without the switch n8n leaves the effort out |
 | The model fills a schema with allowed words. Code checks the rest | n8n wants the fields inside `output`. An empty answer means that the model left it out |
 | Wrong format? Open the model node and read the raw answer before you touch the prompt | The message of the parser seldom names the cause |
 | A flow started by another flow cannot use "Respond to Webhook" | Let the webhook answer with the last node |

@@ -1,6 +1,6 @@
 """Answers from documents: cut > store > search > sort again > answer with the source, or "I don't know".
 
-Run it:  OPENAI_API_KEY and AI_MODEL must be set. Put .txt, .md or .pdf files into a folder, then
+Run it:  OPENAI_API_KEY must be set, and the key must allow gpt-6-luna and text-embedding-3-small. Put .txt, .md or .pdf files into a folder, then
          python rag.py <folder> "Can I send something back?"
 Put it to use: into backend/, and into requirements.txt with their versions: langchain-core, langchain-openai,
 langchain-text-splitters and pypdf. The store lives in memory. For many documents or an app online, see guide.md.
@@ -78,5 +78,5 @@ if __name__ == "__main__":
     # the passages are short, so nobody has to count their tokens first
     store = InMemoryVectorStore(OpenAIEmbeddings(model="text-embedding-3-small", check_embedding_ctx_length=False))
     store.add_documents(cut(read(folder)))
-    text, passages = answer(question, store, ChatOpenAI(model=os.environ["AI_MODEL"], temperature=0, timeout=50))
+    text, passages = answer(question, store, ChatOpenAI(model=os.getenv("AI_MODEL", "gpt-6-luna"), reasoning_effort="low", store=False, timeout=50))
     print(text, "\n\nRead for this answer:", *(f"\n- {name(passage)}: {passage.page_content[:80]!r}" for passage in passages))

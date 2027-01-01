@@ -81,6 +81,15 @@ class Tools(unittest.TestCase):
             self.assertEqual([part.name for part in copy.iterdir() if part.is_dir()], tools[:1])
             self.assertEqual(set(re.findall(r"\]\((\w+)/guide\.md\)", (copy / "README.md").read_text(encoding="utf-8"))), set(tools[:1]))
 
+    def test_all_ready_files_use_the_same_model(self):
+        door = next((name for name in ("toolbox/ai_model/ai.py", "backend/ai.py") if name in files()), None)
+        if door:
+            standard = re.search(r'^MODEL, PRICE = "([^"]+)"', read(door), re.M)[1]
+            for name in files():
+                if re.match(r"(toolbox|backend|n8n|notebooks)/.+\.(py|json|ipynb)$", name):
+                    with self.subTest(name):
+                        self.assertEqual(set(re.findall(r"\bgpt-\d[\w.-]*", read(name))) - {standard}, set())
+
     def test_every_tool_has_a_short_guide_and_is_in_the_overview(self):
         found = {name.split("/")[1] for name in files() if re.match(r"toolbox/[^/]+/", name)}
         for tool in found:
