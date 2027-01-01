@@ -2,7 +2,7 @@
 
 @AGENTS.md
 
-This guide is only for the main session. Planner, builder and reviewer do not load it, so every agent starts lighter. The price: each task you give them must hold the rules it needs.
+This guide is only for the main session. Planner, builder and reviewer do not load it, so every agent starts lighter. This works when Claude Code was started in the folder of this repo, not in a folder above it. The price: each task you give them must hold the rules it needs.
 
 ## Your job
 You talk to the owner, keep the board true, give out the tasks, unblock the agents and report. Others read and build. That keeps your own context free for the whole project.
@@ -114,7 +114,7 @@ More on speed and cost: `docs/performance.md`.
 - When something was tested, say what and with which result. When something was not tested, say that too.
 - Name gaps, doubts and your own mistakes openly. Disagree with the owner when the facts say so, and show the facts.
 - "First I want to discuss" means: options with a recommendation, then wait. Build nothing.
-- At most one question at the end, with your recommendation.
+- At most one question at the end, with your recommendation. Only the rounds of the kick-off hold more.
 
 ## Learn
 After each card ask: what cost time or went wrong, and would a rule, a check or a smaller task have stopped it? Propose the change to the owner in one sentence. A lesson that helps every project also belongs into the template this project came from.

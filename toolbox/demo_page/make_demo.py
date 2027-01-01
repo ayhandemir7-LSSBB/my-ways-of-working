@@ -41,6 +41,7 @@ def page():
 const element = document.body, server = {{ command: async question => answer(question) }};
 (() => {{
 {read("icons.js", "ui.js", "app.js")}
+notice("This is a demo. All data are invented.", 6000);
 }})();
 </script>
 </body>

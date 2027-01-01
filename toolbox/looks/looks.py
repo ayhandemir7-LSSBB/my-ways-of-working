@@ -3,6 +3,7 @@
 1. .venv/bin/python toolbox/looks/looks.py    copies the example into outputs/kickoff/ and draws it
 2. Change the files there: screen.js is one real screen of this project with invented data, each .css is one look.
    The name of the file stands above the picture, so "B Library card.css" becomes "B Library card".
+   Styles that all three share go into all.css.
 3. Run it again. The picture for the owner is outputs/kickoff/looks.png
 """
 import base64
@@ -15,6 +16,7 @@ from playwright.sync_api import sync_playwright
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "outputs" / "kickoff"
+SHARED = OUT / "all.css"
 sys.path.insert(0, str(ROOT))
 from tests.test_design import MEASURE, SIZES, STILL  # the finished app is measured in the same way
 
@@ -29,8 +31,9 @@ def page(look):
     """The real parts of the app, then the look on top of them."""
     def read(*names):
         return "\n".join((ROOT / "frontend" / name).read_text(encoding="utf-8") for name in names)
+    shared = SHARED.read_text(encoding="utf-8") if SHARED.exists() else ""
     return f"""<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<style>{read("theme.css", "ui.css")}</style><style>{look.read_text(encoding="utf-8")}</style><div id="app"></div>
+<style>{read("theme.css", "ui.css")}</style><style>{shared}</style><style>{look.read_text(encoding="utf-8")}</style><div id="app"></div>
 <script>const element = document.body, server = {{}};(() => {{{read("icons.js", "ui.js")}{(OUT / "screen.js").read_text(encoding="utf-8")}}})();</script>"""
 
 
@@ -38,7 +41,7 @@ def draw():
     figures, good = "", True
     with sync_playwright() as play:
         browser = play.chromium.launch(channel="chrome")
-        for look in sorted(OUT.glob("*.css")):
+        for look in sorted(set(OUT.glob("*.css")) - {SHARED}):
             file = look.with_suffix(".html")  # a real file, so that a font next to it opens
             file.write_text(page(look), encoding="utf-8")
             with browser.new_context(**SIZES["phone"], reduced_motion="reduce") as window:

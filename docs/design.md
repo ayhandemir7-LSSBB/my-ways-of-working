@@ -5,7 +5,7 @@ Read this before you build or change a screen. These rules come from finished ap
 ## 1. First the look, then the code
 Each app gets its own look. Never ship the standard look of a tool, and never copy the look of the last project.
 
-1. Show the owner **three directions** as pictures of one real screen at phone size, with your recommendation. The tool `looks` draws them. Build nothing else before the choice.
+1. Show the owner **three directions** as pictures of one real screen at phone size, with your recommendation. At the kick-off a tool of the toolbox draws them. Build nothing else before the choice.
 2. The choice fixes: one accent colour, one font, the corners, and one detail that belongs to the subject. A money app can look like a measuring instrument, a music app can show one colour per instrument.
 3. Colours, font and corners go into `frontend/theme.css`, and nowhere else. The one detail is a few lines in `frontend/ui.css`: they wait as code in the spec of the first card with a screen.
 

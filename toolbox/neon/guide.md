@@ -4,7 +4,7 @@
 
 | File | Goes to | Packages |
 | --- | --- | --- |
-| `db.py` | `backend/db.py` | `sqlalchemy`, `psycopg[binary]` |
+| `db.py` | `backend/db.py` | `sqlalchemy`, `psycopg[binary]`, for the backup also `openpyxl` |
 
 It ran on SQLite and on Postgres 16 on 1 January 2027.
 
@@ -23,9 +23,11 @@ It ran on SQLite and on Postgres 16 on 1 January 2027.
 | An error shows its kind, never its text | The text can name the server and the user |
 | Load what one answer needs once, then calculate | Every trip to the database costs time |
 | `create_all` adds missing tables and never changes one that is there | A new column needs a small script, a backup and the owner's yes |
+| The address of the real data stands only in the start of `app.py`. Every check gets a new, empty list in a temporary folder | A check must never open or change `private/app.db` |
 | Run the tests once on Postgres before you go online | The two databases differ in dates, sorting and capital letters |
 
 ## Backup
+- The free plan goes back only 6 hours ([source](https://neon.com/docs/postgres/backup-restore/history-window)), so the app needs its own copy.
 - One button exports everything as an Excel file, and the app reminds after 30 days.
 - Try the way back before you need it: read the file into a new, empty database and compare the totals.
 

@@ -13,6 +13,7 @@
 - `frontend/app.js` holds the screens. It uses the building blocks of `ui.js`, asks Python with `send()` and shows the answer. It never calculates.
 - `app.py` connects the two and starts the app.
 - Invented demo data go into `data/`, private data into `private/` or outside the repo.
+- **Today is the day on the device of the person.** The screen sends it, and the server never asks its own clock: it lives in UTC, and shortly after midnight in Berlin that is still yesterday.
 
 ## Packages and facts
 - No new package when a few lines do the job. A new one needs a fixed version in `requirements.txt` and a row in the decision log.

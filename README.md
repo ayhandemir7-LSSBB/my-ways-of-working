@@ -14,7 +14,7 @@
 - **You save time and tokens.** Few agents with short tasks, and checks that take seconds instead of minutes.
 - **You find everything again.** Every project looks the same inside. Stop today, go on in a month, also with another AI.
 
-**Tried on the first day** with an invented idea and played answers: an app that remembers who has my drill. The AI asked 14 questions, drew three looks, planned seven small steps and built the first ones. Its reviewer found 3 mistakes that 56 green checks had missed. The 10 weak points that the first AI named are repaired here.
+**Tried on the first day** with an invented idea and played answers: an app that remembers who has my drill. The AI asked 14 questions, drew three looks, planned seven small steps and built four of them so far. Its reviewer found 3 mistakes that 56 green checks had missed. The 21 weak points that two fresh AIs named are repaired here.
 
 Made for me and my friends, for personal use.
 
@@ -82,7 +82,7 @@ On 1 January 2027, together with Claude, from my own finished projects and not f
 | Mistakes put in on purpose | 3,429 in Career Desk, 208 in this repo |
 | Tools | 15 guides and 28 ready files. The workflow ran in a real n8n, the database on a real Postgres |
 | Mistakes the reviewer agent found at the end | 10, although all checks were green. It needed 124,000 tokens |
-| First test project | 1 invented app. Its first AI named 10 weak points of this repo, all are repaired |
+| First test project | 1 invented app. Two fresh AIs named 21 weak points, all are repaired. After the first repairs the kick-off needed 61 tool calls instead of 106 |
 | Tokens for judging the tests | 1.76 million, by 16 small agents |
 | Tokens for the style and the tools | 18.7 million. 97% of them were the same text, read again with every step |
 
