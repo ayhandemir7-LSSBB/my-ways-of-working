@@ -39,7 +39,7 @@ Measure, do not guess: characters divided by four are about the tokens (`wc -c <
 | Size | Signs | Who works |
 | --- | --- | --- |
 | Tiny | One file, clear, a few lines | You do it yourself. An agent would cost more than the change |
-| Normal | Clear spec, a handful of files | One builder, then the reviewer |
+| Normal | Clear spec, a handful of files | One builder, then the reviewer. New data and a new screen? Two tasks, first the data, then the screen |
 | Big | Several parts, unclear order, or more than about 100,000 tokens to read and change | The planner first, then builders by its plan, then one reviewer |
 
 Before a big card show the owner the plan in ten lines or less and wait for the yes.

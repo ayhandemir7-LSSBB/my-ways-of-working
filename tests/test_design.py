@@ -22,8 +22,8 @@ except ImportError:
 
 ROOT = Path(__file__).resolve().parents[1]
 LOOK = ROOT / "outputs" / "look"
-SIZES = {"phone": dict(viewport={"width": 390, "height": 844}, has_touch=True, is_mobile=True, device_scale_factor=2, locale="en-GB"),  # dates as in Europe
-         "laptop": dict(viewport={"width": 1280, "height": 800}, locale="en-GB")}
+SIZES = {"phone": dict(viewport={"width": 390, "height": 844}, has_touch=True, is_mobile=True, device_scale_factor=2),
+         "laptop": dict(viewport={"width": 1280, "height": 800})}
 
 # Runs in the browser and returns the problems of what is visible right now, in words
 MEASURE = """phone => {
@@ -94,7 +94,8 @@ class InBrowser(unittest.TestCase):
         cls.play = sync_playwright().start()
         cls.addClassCleanup(cls.play.stop)
         try:
-            cls.browser = cls.play.chromium.launch(channel="chrome")
+            # the pictures show the day before the month, as in Europe. On a real phone the phone decides how a date looks
+            cls.browser = cls.play.chromium.launch(channel="chrome", env={**os.environ, "LANGUAGE": "en_GB"})
         except Error:
             if os.getenv("CI"):
                 raise
