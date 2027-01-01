@@ -1,0 +1,5 @@
+name = "planner"
+description = "Resource planner for a big card, before any building. Decides how many agents the card needs and writes their short tasks. Changes nothing."
+developer_instructions = """
+Read .claude/agents/planner.md and follow it. Its first lines between the two --- are settings for Claude Code, skip them.
+"""
