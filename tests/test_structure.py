@@ -23,9 +23,9 @@ def files():
 
 
 def cards():
-    """The rows of the board as [card, what, status, next step]."""
+    """The rows of the board as [card, status, next step, spec]."""
     rows = [[cell.strip() for cell in line.strip("| \n").split("|")] for line in read("board.md").splitlines() if line.startswith("| [")]
-    return [[re.sub(r"\[(.+?)\]\(.+", r"\1", row[0]), *row[1:], re.search(r"\((.+?)\)", row[0])[1]] for row in rows]
+    return [[re.sub(r"\[(.+?)\]\(.+", r"\1", row[0]), *row[1:], re.search(r"\((.+?)\)", row[0])[1]] for row in rows if len(row) == 3]
 
 
 class Structure(unittest.TestCase):
@@ -49,10 +49,10 @@ class Structure(unittest.TestCase):
                         self.assertIn(part, read(name))
 
     def test_every_status_is_one_of_the_five(self):
-        self.assertEqual({card[2] for card in cards()} - STATUS, set())
+        self.assertEqual({card[1] for card in cards()} - STATUS, set())
 
     def test_the_kickoff_leaves_no_gap(self):
-        status = next((card[2] for card in cards() if card[0] == "START-01"), "To do")
+        status = next((card[1] for card in cards() if card[0] == "START-01"), "To do")
         project = read("AGENTS.md").split("## Project")[1].split("\n## ")[0]
         if status in ("Review", "Done"):
             self.assertNotRegex(project, r"<[^>]+>", "Fill in the project part of AGENTS.md.")
