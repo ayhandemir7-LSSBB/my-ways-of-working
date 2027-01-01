@@ -175,6 +175,12 @@ class Parts(InBrowser):
         self.assertEqual(view.evaluate("log.length"), 2)
         expect(view.locator(".sheet")).to_have_count(0)
 
+    def test_a_double_tap_in_a_menu_runs_once(self):
+        view = self.open("""const box = button('More', '', () => menu(box, [['Change', () => log.push('run')]])); view.append(box);""")
+        view.get_by_role("button", name="More").click()
+        view.get_by_role("menuitem").dblclick()
+        self.assertEqual(view.evaluate("log"), ["run"])
+
     def test_a_tap_on_the_next_row_opens_its_menu(self):
         view = self.open("""for (const n of ['A', 'B']) { const box = button(n, '', () => menu(box, [['Change ' + n, () => {}]])); view.append(box); }""")
         view.get_by_role("button", name="A").click()

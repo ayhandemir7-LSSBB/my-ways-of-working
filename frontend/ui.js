@@ -151,7 +151,7 @@ function menu(opener, items) {
   };
   for (const [text, run, tone = ''] of items) {
     const item = make(`<button type="button" role="menuitem" class="${tone}">${safe(text)}</button>`);
-    item.onclick = () => { close(); run(); };
+    item.onclick = () => { if (!box.matches('.open')) return; close(); run(); }; // it needs a moment to go away, and a double tap must not run twice
     box.append(item);
   }
   app.append(box);
