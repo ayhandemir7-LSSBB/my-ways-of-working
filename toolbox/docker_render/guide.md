@@ -5,7 +5,7 @@
 | Only Python packages | Render without Docker: `render.yaml` |
 | Also needs programs such as fonts, OCR or ffmpeg | Render with the `Dockerfile` |
 | Demo or private use, may sleep | Free plan. The first visit after a pause takes up to a minute |
-| Must be awake, or needs files that stay | A paid plan with a disk, or the free plan with the tool `neon` |
+| Must be awake, or needs files that stay | A paid plan with a disk, or the free plan with Neon or Airtable for the data |
 
 | File | Goes to |
 | --- | --- |

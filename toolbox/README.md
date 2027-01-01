@@ -19,8 +19,8 @@ One folder per tool: a short guide and ready files. Most lessons in the guides c
 | Is the new prompt or model really better? | [evaluation](evaluation/guide.md) | The same cases before and after, with LangSmith or without |
 | Try something out, clean data, explain step by step | [notebooks](notebooks/guide.md) | In VS Code, with checks and undo |
 | Is the difference real? Numbers for a decision | [analysis](analysis/guide.md) | Statistics, one chart, one page for the client. Tableau for dashboards |
-| A table that people also open and change by hand | [airtable](airtable/guide.md) | |
-| Private data of one app | [neon](neon/guide.md) | A real database, free to start |
+| Keep the data of an app | [neon](neon/guide.md) | A real database, free to start, also in Frankfurt. Airtable is the second choice |
+| A list that people also open and change by hand | [airtable](airtable/guide.md) | Like a spreadsheet. It can also keep the data of a small app |
 | Reports and pages that people read | [notion](notion/guide.md) | |
 | Put the app online | [docker_render](docker_render/guide.md) | Render, with Docker only when it has to be |
 | Show it without a server and without real data | [demo_page](demo_page/guide.md) | The real screens on GitHub Pages |

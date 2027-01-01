@@ -150,8 +150,9 @@ All rules: [docs/design.md](docs/design.md). All parts: start the app and open t
 | --- | --- |
 | Screens | [Gradio](toolbox/gradio/guide.md), with a tested sign-in |
 | AI | [One door to a model](toolbox/ai_model/guide.md) with a monthly limit, [LangGraph and LangChain](toolbox/langgraph/guide.md), [answers from documents](toolbox/rag/guide.md), [evaluation with LangSmith](toolbox/evaluation/guide.md) |
-| Connect apps | [n8n](toolbox/n8n/guide.md), [Airtable](toolbox/airtable/guide.md), [Notion](toolbox/notion/guide.md) |
-| Work with data | [VS Code and notebooks](toolbox/notebooks/guide.md), [analysis and Tableau](toolbox/analysis/guide.md), [Neon](toolbox/neon/guide.md) |
+| Keep the data | [Neon](toolbox/neon/guide.md), or [Airtable](toolbox/airtable/guide.md) when you also want to change them by hand |
+| Connect apps | [n8n](toolbox/n8n/guide.md), [Notion](toolbox/notion/guide.md) |
+| Work with data | [VS Code and notebooks](toolbox/notebooks/guide.md), [analysis and Tableau](toolbox/analysis/guide.md) |
 | Put it online | [Render and Docker](toolbox/docker_render/guide.md), [demo page](toolbox/demo_page/guide.md) |
 | Show it | [README, slides, video](toolbox/presenting/guide.md) |
 

@@ -12,7 +12,7 @@
    - Give a suggested answer for every question, so that "yes" is enough.
    - Look facts up yourself. Ask only for decisions.
    - Stop when nothing is silently assumed any more. Build nothing before the owner confirms.
-3. **Do not leave these open:** who uses it, the one problem it solves, what the first version leaves out, which data it holds and how private they are, on which device it is used most, which tools it needs (`toolbox/README.md` has a suggestion for every job and the prices), where it runs, what it may cost per month, what an AI model may see and do, how we notice that it works.
+3. **Do not leave these open:** who uses it, the one problem it solves, what the first version leaves out, which data it holds, how private they are and where they are kept (Neon, or Airtable when somebody also wants to change them by hand), on which device it is used most, which tools it needs (`toolbox/README.md` has a suggestion for every job and the prices), where it runs, what it may cost per month, what an AI model may see and do, how we notice that it works.
 4. **Plan.** `/to-spec`, then `/to-tickets`. Choose two to five capital letters for the card numbers. The spec of the product is card `NEWS-00`, the work is `NEWS-01`, `NEWS-02` and so on. The owner confirms the list.
 5. **Look.** Has the project a screen? Show three directions as pictures of one real screen at phone size, with your recommendation (`docs/design.md`, section 1). The tool `looks` draws them. The owner chooses or skips it.
 6. **Make the repo yours:**
