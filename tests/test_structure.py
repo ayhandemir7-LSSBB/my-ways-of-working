@@ -40,6 +40,14 @@ class Structure(unittest.TestCase):
         specs = {name for name in files() if name.startswith("specs/")}
         self.assertEqual(on_board ^ specs, set(), "The board and the folder specs/ do not match.")
 
+    def test_every_spec_has_its_five_parts(self):
+        for name in files():
+            # the maps and questions of /wayfinder have a form of their own
+            if name.startswith("specs/") and not re.search(r"^(Type:|## Fog)", read(name), re.M):
+                for part in ("**Goal:**", "**Input:**", "**Output:**", "## Done when", "## Not in scope"):
+                    with self.subTest(spec=name, part=part):
+                        self.assertIn(part, read(name))
+
     def test_every_status_is_one_of_the_five(self):
         self.assertEqual({card[2] for card in cards()} - STATUS, set())
 

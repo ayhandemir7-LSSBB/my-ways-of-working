@@ -25,8 +25,11 @@ def run(name, command):
         good, output = done.returncode == 0, done.stdout + done.stderr
     except subprocess.TimeoutExpired:
         good, output = False, f"Stopped after {LIMIT} seconds."
-    print(f"{'PASS' if good else 'FAIL'}  {time.time() - start:5.1f} s  {name}" + ("" if good else "\n" + output[-6000:]), flush=True)
-    return good, sum(map(int, re.findall(r"^Ran (\d+) tests?", output, re.M)))
+    problems = "\n".join(line for line in output.splitlines() if not line.endswith("... ok"))
+    print(f"{'PASS' if good else 'FAIL'}  {time.time() - start:5.1f} s  {name}" + ("" if good else "\n" + problems[-6000:]), flush=True)
+    # a check that needs something this computer does not have, for example Chrome
+    missing = set(re.findall(r"""skipped ['"](Needs .+?)['"]$""", output, re.M))
+    return good, sum(map(int, re.findall(r"^Ran (\d+) tests?", output, re.M))), missing
 
 
 words = set(sys.argv[1:])
@@ -37,7 +40,7 @@ screens = [file.stem for file in chosen if file.suffix == ".js"]
 jobs = []
 for group in [[name] for name in python if name in ALONE] + [[name for name in python if name not in ALONE]]:
     if group:
-        jobs.append((", ".join(group), [PYTHON, "-m", "unittest", *(f"tests.{name}" for name in group)]))
+        jobs.append((", ".join(group), [PYTHON, "-m", "unittest", "-v", *(f"tests.{name}" for name in group)]))
 jobs += [(name, ["node", f"tests/{name}.js"]) for name in screens]
 if not jobs:
     sys.exit("No check has this word in its name.")
@@ -45,7 +48,9 @@ if not jobs:
 # One processor stays free. That was faster than using all of them.
 with ThreadPoolExecutor(max_workers=max(2, (os.cpu_count() or 2) - 1)) as pool:
     results = list(pool.map(lambda job: run(*job), jobs))
-failed = sum(not good for good, _ in results)
-print(f"{sum(count for _, count in results)} Python tests and {len(screens)} screen checks. "
-      + (f"{failed} FAILED." if failed else "All passed."))
+failed = sum(not good for good, _, _ in results)
+missing = sorted(set().union(*(names for _, _, names in results)))
+print(f"{sum(count for _, count, _ in results)} Python tests and {len(screens)} screen checks. "
+      + (f"{failed} FAILED." if failed else "All passed.")
+      + (f" Some did NOT RUN here: {', '.join(missing)}." if missing else ""))
 sys.exit(bool(failed))

@@ -7,6 +7,9 @@ Needs requirements-dev.txt and Google Chrome. Without them it is skipped on a co
 import os
 import re
 import shutil
+import subprocess
+import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -191,6 +194,8 @@ class Design(InBrowser):
                 self.assertNotRegex(zoom, "maximum-scale|user-scalable", "People must be able to zoom by hand")
                 tabs = view.locator("#app .nav button")
                 self.assertGreater(tabs.count(), 0)
+                fonts = view.evaluate("document.fonts.ready.then(all => [...all].map(font => font.status))")
+                self.assertNotIn("error", fonts, "A font of theme.css could not be loaded")
                 for number in range(tabs.count()):
                     name = tabs.nth(number).inner_text().strip()
                     tabs.nth(number).click()
@@ -212,16 +217,26 @@ class Design(InBrowser):
                 self.assertEqual(errors, [], f"{size}: the browser reports an error")
 
     def test_the_sign_in_page_follows_the_rules(self):
-        page = ROOT / "frontend" / "sign_in.html"
-        if not page.exists():
+        if not (ROOT / "frontend" / "sign_in.html").exists():
             self.skipTest("This project has no sign-in page")
+        from backend import login
         for size, device in SIZES.items():
             with self.browser.new_context(**device) as window:
                 view = window.new_page()
-                view.goto(page.as_uri())
+                view.set_content(login.html())
                 view.screenshot(path=LOOK / f"{size}_sign_in.png")
                 with self.subTest(size=size):
                     self.assertEqual(view.evaluate(MEASURE, size == "phone"), [])
+
+
+LOOKS = ROOT / "toolbox" / "looks" / "looks.py"
+if LOOKS.exists():  # only until the kick-off has chosen the look
+    class Looks(InBrowser):
+        def test_the_example_for_the_kickoff_is_drawn_and_measured(self):
+            with tempfile.TemporaryDirectory() as folder:
+                done = subprocess.run([sys.executable, str(LOOKS), folder], capture_output=True, text=True)
+                self.assertEqual((done.returncode, done.stdout.count("measured, all good")), (0, 3), done.stdout + done.stderr)
+                self.assertTrue((Path(folder) / "looks.png").exists())
 
 
 if __name__ == "__main__":

@@ -12,17 +12,20 @@
    - Give a suggested answer for every question, so that "yes" is enough.
    - Look facts up yourself. Ask only for decisions.
    - Stop when nothing is silently assumed any more. Build nothing before the owner confirms.
-3. **Do not leave these open:** who uses it, the one problem it solves, what the first version leaves out, which data it holds and how private they are, on which device it is used most, which tools it needs (`toolbox/README.md` has a suggestion for every job), where it runs, what it may cost per month, what an AI model may see and do, how we notice that it works.
+3. **Do not leave these open:** who uses it, the one problem it solves, what the first version leaves out, which data it holds and how private they are, on which device it is used most, which tools it needs (`toolbox/README.md` has a suggestion for every job and the prices), where it runs, what it may cost per month, what an AI model may see and do, how we notice that it works.
 4. **Plan.** `/to-spec`, then `/to-tickets`. Choose two to five capital letters for the card numbers. The spec of the product is card `NEWS-00`, the work is `NEWS-01`, `NEWS-02` and so on. The owner confirms the list.
-5. **Look.** Has the project a screen? Show three directions as pictures of one real screen at phone size, with your recommendation (`docs/design.md`, section 1). The owner chooses or skips it. The choice goes into `frontend/theme.css`.
+5. **Look.** Has the project a screen? Show three directions as pictures of one real screen at phone size, with your recommendation (`docs/design.md`, section 1). The tool `looks` draws them. The owner chooses or skips it.
 6. **Make the repo yours:**
    - `AGENTS.md`: name, sentence and stack.
-   - `README.md`: replace it and delete its pictures: `git rm -r screenshots`. Order: one sentence, start here in three steps, what it does with a picture, how it works, run it, data and privacy, folders, limits.
+   - `README.md`: replace it and delete its pictures: `git rm -r screenshots`. Order: what it is, how it works and what the reader gets, in a few lines. Then start here in three steps, what it does with a picture, run it, data and privacy, folders, limits.
+   - `app.py`: the name of the page.
    - `compliance/privacy_and_ai.md`: fill in what is known. The rest stays "not started".
    - `decisions/decision_log.md`: one row per decision of the grill, with the reason.
-   - `toolbox/`: keep the folders of the tools the project needs, delete the others and their rows in `toolbox/README.md`, for example `git rm -r toolbox/rag`. A card that uses a tool moves its files to their place, the guide stays.
+   - `toolbox/`: `python3 toolbox/keep.py gradio neon` keeps these two and deletes all others. A card that uses a tool moves its files to their place, the guide stays.
    - The starter app stays until the first card replaces it. Its tab "Parts" goes before the app goes online.
-7. **Finish** like every card: all checks, pull request, the owner's yes.
+7. **Finish** like every card: all checks, pull request, the owner's yes. Only the reviewer is not needed here, because the owner has confirmed every step.
+
+Is this talk already long after step 4? Give steps 5 and 6 to a builder. By then the specs hold everything it needs.
 
 ## What the owner can leave out
 The owner decides, not the AI. Offer a step once, never insist, and write down what was left out.

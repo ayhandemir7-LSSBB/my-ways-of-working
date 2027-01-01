@@ -1,0 +1,5 @@
+/* The idea: a printed page. Strict and quiet. */
+#app { --ink: #1a1a1a; --mute: #5a5650; --paper: #f7f3ea; --card: #fffdf8; --line: #d8d0c0; --edge: #8d8577; --track: #e9e2d3; --accent: #b3202c; --accent-soft: #f3d9d3;
+  --font: Georgia, "Liberation Serif", serif; --size: 18px; --corner: 2px; --corner-card: 2px; --corner-pill: 6px; }
+/* The one detail: a red line above each article, as in a printed column */
+#app .item { border-top: 3px solid var(--accent); }

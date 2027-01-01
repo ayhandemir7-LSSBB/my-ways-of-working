@@ -31,7 +31,7 @@ Read only what your card touches, before you start:
 | Code | `docs/coding.md` |
 | A screen, a picture or words that people read | `docs/design.md` |
 | A check | `docs/testing.md` |
-| Gradio, an AI model, n8n, LangChain, LangGraph, LangSmith, RAG, notebooks, analysis, Airtable, Neon, Notion, Render, Docker, a demo or slides | the guide of this tool, `toolbox/README.md` shows which |
+| A tool: the sign-in, a database, an AI model, a workflow, the hosting, a demo | the guide of this tool, `toolbox/README.md` shows which |
 
 ## Folders
 The same names in every project. Create a folder only when a file goes into it. A new name needs the owner's yes and a row here.

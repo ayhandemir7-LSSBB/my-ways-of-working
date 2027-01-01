@@ -5,7 +5,7 @@
 | Only Python packages | Render without Docker: `render.yaml` |
 | Also needs programs such as fonts, OCR or ffmpeg | Render with the `Dockerfile` |
 | Demo or private use, may sleep | Free plan. The first visit after a pause takes up to a minute |
-| Must be awake, or needs files that stay | A paid plan with a disk, or the free plan with `toolbox/neon` |
+| Must be awake, or needs files that stay | A paid plan with a disk, or the free plan with the tool `neon` |
 
 | File | Goes to |
 | --- | --- |
@@ -14,7 +14,7 @@
 
 ## Start
 1. Try it like the host, in a fresh environment: `PORT=10000 python app.py`. Then open `http://localhost:10000`.
-2. Private data? First the sign-in of `toolbox/gradio`.
+2. Private data? First the sign-in, it is part of the tool `gradio`.
 3. Push, then on render.com: New > Blueprint > choose the repo. Render asks for the values of the keys.
 4. Switch "Auto Sync" of the Blueprint off. Else a change of `render.yaml` goes online by itself.
 5. Open the app on your phone and do the main thing once.

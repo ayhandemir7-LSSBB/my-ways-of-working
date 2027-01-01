@@ -3,11 +3,11 @@
 **Use it** when other people should understand or judge the project.
 
 ## README
-1. One sentence: what it is and for whom. Then a picture of the real app.
+1. What it is, how it works and what the reader gets, in a few lines. The reader asks "what is in it for me?", so answer that first.
 2. Start here, in at most three steps.
-3. What it does, with one example from start to finish.
-4. How it works, as a picture. How it was built, in short.
-5. Data and privacy, folders, limits. Say openly what is missing.
+3. What it does, with one example from start to finish and a picture of the real app.
+4. Why and how it was built, in short.
+5. Run it, data and privacy, folders, limits. Say openly what is missing.
 
 Write for a reader with a phone. Short sentences, tables with at most three columns, nothing that is not true today.
 

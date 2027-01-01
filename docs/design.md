@@ -5,9 +5,9 @@ Read this before you build or change a screen. These rules come from finished ap
 ## 1. First the look, then the code
 Each app gets its own look. Never ship the standard look of a tool, and never copy the look of the last project.
 
-1. Show the owner **three directions** as pictures of one real screen at phone size, with your recommendation. Build nothing else before the choice.
+1. Show the owner **three directions** as pictures of one real screen at phone size, with your recommendation. The tool `looks` draws them. Build nothing else before the choice.
 2. The choice fixes: one accent colour, one font, the corners, and one detail that belongs to the subject. A money app can look like a measuring instrument, a music app can show one colour per instrument.
-3. Write the choice into `frontend/theme.css`. No colour, font or size of a part anywhere else.
+3. Colours, font and corners go into `frontend/theme.css`, and nowhere else. The one detail is a few lines in `frontend/ui.css`: they wait as code in the spec of the first card with a screen.
 
 The owner can skip this choice. Then the neutral starter look stays, and all other rules here still count.
 
@@ -62,6 +62,7 @@ An app may add one or two touches of its own, when they fit the subject: digits 
 - Short, simple words. No technical terms, no "error 500", no "invalid input".
 - A problem says what to do next: "Please write down the idea. A few words are enough." What the person typed stays.
 - The same thing has the same name on every screen, in the README and in the code.
+- A README starts with what the reader gets: what it is, how it works, what it brings. Then how to start. Who made it, why and how comes after that.
 - Numbers have a unit, and figures of one column have the same width (`font-variant-numeric: tabular-nums`).
 - Green and red only for good and bad. Never say something with colour alone.
 
