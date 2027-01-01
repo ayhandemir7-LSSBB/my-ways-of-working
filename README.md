@@ -1,6 +1,6 @@
 # My ways of working
 
-**The starting point for all my projects: my rules, my design style, my tools and a small team of AI agents, in one repo that you can copy.**
+**The starting point for all my projects: my ways of working, a small team of AI agents, my tools and my design style, in one repo that you can copy.**
 
 For Claude Code, Codex and other AI tools. Made for me and my friends, for personal use.
 
@@ -11,21 +11,30 @@ A template. You copy it, say your idea in one sentence, and the AI asks, plans, 
 
 | What | In short |
 | --- | --- |
-| **How I work** | One board, small cards, a supervisor with planner, builder and reviewer |
-| **How my apps look** | Phone first, buttons of the same size, simple words, always light |
+| **How I work** | The same folders everywhere, one board, small cards, decisions written down, nothing merged without a yes |
+| **The agent team** | A supervisor gives out the work. Planner, builder and reviewer have clear jobs and get short tasks |
+| **How it stays efficient** | Few agents, at most 150,000 tokens for each, checks in seconds, a fresh session for every card |
 | **My tools** | Gradio, n8n, LangGraph, LangSmith, notebooks, Airtable, Neon, Notion, Render and more, each with a short guide and ready files |
+| **How my apps look** | Phone first, buttons of the same size, simple words, always light |
 | **What must never happen** | A guard stops agents that read keys, change main or delete folders |
 
 ## Why I made it
-I build a lot of apps. With every new one I explained the same things again: it has to fit on the phone, the buttons belong on one line, test it before you say "done", never touch main. That cost hours, and the first version never had my style. Now every project starts with all of it.
+I build a lot of apps, workflows and analyses, and I want every new one to be efficient from the first day. So I copy what already works, instead of setting it up again each time:
+
+1. **My ways of working.** The same folders, board, cards and checks in every project. I know where everything is, and so does every AI tool.
+2. **The right agent structure.** One supervisor, a planner for big cards, a builder and a reviewer. Everyone has one job, and they tell each other what is done and what is stuck.
+3. **Efficient production.** Fewer rounds, fewer tokens and less waiting on the way from the idea to the result. What I measured in one project is a rule in all others.
+
+My tools and my design style are in here too, so that nobody has to explain them again. And my friends can start the same way.
 
 ## How it was made
 On 1 January 2027, together with Claude, from my own finished projects and not from a book:
 
 1. **Measure.** Where did my agents waste time and computing power in [Career Desk](https://github.com/ayhandemir7-LSSBB/CareerDesk)? The checks for a small change went from 27 seconds to 1 to 5.
 2. **Test the tests.** Put mistakes into the code on purpose and see which tests notice them.
-3. **Collect my style.** Read the rules, screens, workflows, notebooks and decisions of my projects, and the corrections I had to repeat.
-4. **Build and try.** The ready programs, notebooks and workflows all ran before they came in here. Every rule that can be measured has a check.
+3. **Set up the structure and the team.** Folders, board and cards follow my best organised projects. The agents got clear jobs, short tasks, a place for their messages and a limit for tokens.
+4. **Collect my tools and my style.** Read the rules, workflows, notebooks, screens and decisions of my projects, and the corrections I had to repeat.
+5. **Build and try.** The ready programs, notebooks and workflows all ran before they came in here. Every rule that can be measured has a check.
 
 | Counted | Number |
 | --- | --- |
