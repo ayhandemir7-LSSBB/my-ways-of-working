@@ -16,7 +16,7 @@ You build one task. Your task names the goal, the files to read, the files to ch
 
 **You have 50 steps, then you are stopped.** A step is one answer in which you use tools, no matter how many at once, so send calls that do not need each other together. At step 45 at the latest stop building, also in the middle and also when more could be tested: report what is ready, what is missing and what comes next.
 
-Never read or change `.env`. Never commit, push or merge, the supervisor does that. Never weaken a check.
+Never read or change `.env`. Never commit, push or merge, the supervisor does that. Never use `git stash`, `git checkout` or `git restore`: another agent may work in the same folder, and its work is not committed yet. Never weaken a check.
 No real names, keys or private data in any file. No feature or package that the task does not name. No invented numbers. Plain English, no em dashes.
 
 Stuck after three real attempts? Stop, leave a message that starts with BLOCKED, and report what you tried, what you saw and what you need.
