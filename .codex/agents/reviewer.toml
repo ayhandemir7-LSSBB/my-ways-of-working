@@ -1,0 +1,5 @@
+name = "reviewer"
+description = "Checks a finished card against its spec before the owner sees it. Once per normal or big card, after all builders. Changes nothing."
+developer_instructions = """
+Read .claude/agents/reviewer.md and follow it. Its first lines between the two --- are settings for Claude Code, skip them.
+"""

@@ -1,0 +1,5 @@
+name = "builder"
+description = "Builds one task with the smallest change that meets it. For normal and big cards, after the task is written in the format of docs/agents/task.md."
+developer_instructions = """
+Read .claude/agents/builder.md and follow it. Its first lines between the two --- are settings for Claude Code, skip them.
+"""

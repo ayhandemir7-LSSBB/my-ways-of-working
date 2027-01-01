@@ -1,0 +1,20 @@
+# keys
+.env
+.env.*
+!.env.example
+
+# private data never enters the repo
+private/
+*.db
+*.sqlite*
+*.xls*
+
+# made automatically
+logs/agent_log.md
+.claude/settings.local.json
+.venv/
+__pycache__/
+.gradio/
+.ipynb_checkpoints/
+node_modules/
+.DS_Store
