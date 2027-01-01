@@ -7,13 +7,16 @@ Needs requirements-dev.txt and Google Chrome. Without them it is skipped on a co
 import os
 import re
 import shutil
+import subprocess
+import sys
+import tempfile
 import unittest
 from pathlib import Path
 
 import app
 
 try:
-    from playwright.sync_api import Error, sync_playwright
+    from playwright.sync_api import Error, expect, sync_playwright
 except ImportError:
     sync_playwright = None
 
@@ -42,6 +45,7 @@ MEASURE = """phone => {
     const box = n.getBoundingClientRect(), field = n.matches('input, textarea, select');
     if (phone && box.height < 43.5) problems.push(name(n) + ' is ' + Math.round(box.height) + ' px high, it needs 44');
     if (field && parseFloat(getComputedStyle(n).fontSize) < 16) problems.push(name(n) + ' has text below 16 px, an iPhone zooms in');
+    if (['date', 'time', 'month'].includes(n.type) && getComputedStyle(n).appearance !== 'none') problems.push(name(n) + ' needs "appearance: none", else it is wider than its box on an iPhone');
     if (!field && !n.innerText.trim() && !n.ariaLabel) problems.push('A button has no name');
     if (field && !n.labels?.length && !n.ariaLabel) problems.push(name(n) + ' is a field without a name above it');
   }
@@ -90,7 +94,8 @@ class InBrowser(unittest.TestCase):
         cls.play = sync_playwright().start()
         cls.addClassCleanup(cls.play.stop)
         try:
-            cls.browser = cls.play.chromium.launch(channel="chrome")
+            # the pictures show the day before the month, as in Europe. On a real phone the phone decides how a date looks
+            cls.browser = cls.play.chromium.launch(channel="chrome", env={**os.environ, "LANGUAGE": "en_GB"})
         except Error:
             if os.getenv("CI"):
                 raise
@@ -107,7 +112,7 @@ class Parts(InBrowser):
         view = window.new_page()
         view.clock.install()  # the time moves only when a check says so
         style, parts = app.read("theme.css", "ui.css"), app.read("icons.js", "ui.js")
-        view.set_content(f"<style>{style}</style><div id=app><section class=screen></section></div><script>window.log = [];"
+        view.set_content(f"{app.VIEWPORT}<style>{style}</style><div id=app><section class=screen></section></div><script>window.log = [];"
                          f"const element = document.body, server = {{command: async () => ({{error: 'Please try tomorrow.'}})}};"
                          f"{parts};const view = $('.screen');{script}</script>")
         return view
@@ -151,6 +156,31 @@ class Parts(InBrowser):
         view.wait_for_function(STILL)
         self.assertLessEqual(view.evaluate("$('.sheet').getBoundingClientRect().bottom"), 500)
 
+    def test_a_form_saves_once_and_shows_its_problem(self):
+        view = self.open("""sheet('New', (body, { close, wrong }) => {
+            body.innerHTML = '<label class="field"><span>Name</span><input></label>'.repeat(12) + '<div class="row"><label class="field"><span>Day</span><input type="date"></label><label class="field"><span>Time</span><input type="time"></label></div>';
+            body.prepend(button('Save', 'main', box => attempt(box, async () => { log.push('tap'); if (log.length < 2) throw new Error('Please write down a name.'); close(); }, wrong)));
+        });""")
+        save = view.get_by_role("button", name="Save")
+        view.clock.run_for(1000)
+        self.assertEqual(view.evaluate(MEASURE, True), [])
+        save.click()
+        problem = view.locator(".sheet .wrong")
+        expect(problem).to_have_text("Please write down a name.")
+        expect(problem).to_be_in_viewport()  # it stands below twelve fields
+        view.evaluate("document.querySelector('.sheet .main').click()")
+        view.evaluate("document.querySelector('.sheet .main').focus()")
+        view.keyboard.press("Enter")  # the form is on its way out, a second tap changes nothing
+        view.clock.run_for(1000)
+        self.assertEqual(view.evaluate("log.length"), 2)
+        expect(view.locator(".sheet")).to_have_count(0)
+
+    def test_a_double_tap_in_a_menu_runs_once(self):
+        view = self.open("""const box = button('More', '', () => menu(box, [['Change', () => log.push('run')]])); view.append(box);""")
+        view.get_by_role("button", name="More").click()
+        view.get_by_role("menuitem").dblclick()
+        self.assertEqual(view.evaluate("log"), ["run"])
+
     def test_a_tap_on_the_next_row_opens_its_menu(self):
         view = self.open("""for (const n of ['A', 'B']) { const box = button(n, '', () => menu(box, [['Change ' + n, () => {}]])); view.append(box); }""")
         view.get_by_role("button", name="A").click()
@@ -191,6 +221,8 @@ class Design(InBrowser):
                 self.assertNotRegex(zoom, "maximum-scale|user-scalable", "People must be able to zoom by hand")
                 tabs = view.locator("#app .nav button")
                 self.assertGreater(tabs.count(), 0)
+                fonts = view.evaluate("document.fonts.ready.then(all => [...all].map(font => font.status))")
+                self.assertNotIn("error", fonts, "A font of theme.css could not be loaded")
                 for number in range(tabs.count()):
                     name = tabs.nth(number).inner_text().strip()
                     tabs.nth(number).click()
@@ -212,16 +244,26 @@ class Design(InBrowser):
                 self.assertEqual(errors, [], f"{size}: the browser reports an error")
 
     def test_the_sign_in_page_follows_the_rules(self):
-        page = ROOT / "frontend" / "sign_in.html"
-        if not page.exists():
+        if not (ROOT / "frontend" / "sign_in.html").exists():
             self.skipTest("This project has no sign-in page")
+        from backend import login
         for size, device in SIZES.items():
             with self.browser.new_context(**device) as window:
                 view = window.new_page()
-                view.goto(page.as_uri())
+                view.set_content(login.html())
                 view.screenshot(path=LOOK / f"{size}_sign_in.png")
                 with self.subTest(size=size):
                     self.assertEqual(view.evaluate(MEASURE, size == "phone"), [])
+
+
+LOOKS = ROOT / "toolbox" / "looks" / "looks.py"
+if LOOKS.exists():  # only until the kick-off has chosen the look
+    class Looks(InBrowser):
+        def test_the_example_for_the_kickoff_is_drawn_and_measured(self):
+            with tempfile.TemporaryDirectory() as folder:
+                done = subprocess.run([sys.executable, str(LOOKS), folder], capture_output=True, text=True)
+                self.assertEqual((done.returncode, done.stdout.count("measured, all good")), (0, 3), done.stdout + done.stderr)
+                self.assertTrue((Path(folder) / "looks.png").exists())
 
 
 if __name__ == "__main__":

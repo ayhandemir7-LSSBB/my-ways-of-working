@@ -28,6 +28,7 @@ def address(settings=os.environ):
 
 def start(**more):
     """Start the server. The tests add their own settings."""
+    gr.set_static_paths([FRONTEND / "fonts"])  # theme.css opens the font from there
     with gr.Blocks(title="Starter app") as page:
         # the order matters: app.js uses the building blocks of ui.js
         gr.HTML(html_template='<div id="app" lang="en"></div>', apply_default_css=False, server_functions=[actions.command],

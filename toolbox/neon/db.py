@@ -31,7 +31,8 @@ class Exact(TypeDecorator):
 
 
 class Table(DeclarativeBase):
-    pass
+    # The number of a deleted line is never given out again. Else a second window that still shows the old line deletes a new one
+    __table_args__ = {"sqlite_autoincrement": True}
 
 
 class Entry(Table):

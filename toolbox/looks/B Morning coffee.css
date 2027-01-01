@@ -1,0 +1,5 @@
+/* The idea: the news at breakfast. Warm and round. */
+#app { --ink: #3b2417; --mute: #76584a; --paper: #fbf1e4; --card: #fffaf3; --line: #ecd9c3; --edge: #a88a76; --track: #f1dfca; --accent: #c2530f; --accent-soft: #fbd9ba;
+  --font: "Trebuchet MS", "Open Sans", sans-serif; --corner: 22px; --corner-card: 22px; --corner-pill: 30px; }
+/* The one detail: the ring a cup leaves on the table */
+#app .screen::before { content: ""; position: absolute; right: -70px; bottom: 60px; width: 190px; height: 190px; border: 12px solid var(--accent); border-radius: 50%; opacity: .1; pointer-events: none; }

@@ -1,7 +1,7 @@
 """LangChain: an agent that chooses between tools by itself and answers only from what they return.
 
 Take it only when the way to the answer is not known before. Fixed steps are safer in graph.py or n8n.
-Run it:  OPENAI_API_KEY and AI_MODEL must be set, then  python agent.py "When is the shop open on Sunday?"
+Run it:  OPENAI_API_KEY must be set, then  python agent.py "When is the shop open on Sunday?"
 Put it to use: into backend/, and "langchain" and "langchain-openai" with their versions into requirements.txt.
 """
 import os
@@ -34,7 +34,8 @@ Name the tool behind every fact in square brackets, for example [opening_hours].
 
 
 def build():
-    model = ChatOpenAI(model=os.environ["AI_MODEL"], temperature=0, timeout=50)
+    # GPT-6 Luna takes a temperature only when it does not think first. store: OpenAI must not keep the request
+    model = ChatOpenAI(model=os.getenv("AI_MODEL", "gpt-6-luna"), reasoning_effort="none", temperature=0, store=False, timeout=50)
     return create_agent(model, [opening_hours, add_up], system_prompt=RULES, checkpointer=InMemorySaver())
 
 
@@ -42,7 +43,7 @@ def answer(agent, question, talk="talk-1"):
     """The same `talk` remembers what was said before. recursion_limit stops an agent that runs in circles."""
     result = agent.invoke({"messages": [("user", question)]}, {"configurable": {"thread_id": talk}, "recursion_limit": 12})
     used = [call["name"] for message in result["messages"] for call in getattr(message, "tool_calls", [])]
-    return result["messages"][-1].content, used
+    return result["messages"][-1].text, used
 
 
 if __name__ == "__main__":

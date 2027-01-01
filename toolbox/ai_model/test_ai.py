@@ -54,7 +54,14 @@ class Ai(unittest.TestCase):
         self.assertIs(sent["store"], False)
         self.assertEqual(ai.status()["usd"], 2)  # one million in at 1 dollar, 100,000 out at 10 dollars
 
-    def test_without_a_price_it_counts_too_much_and_not_too_little(self):
+    def test_the_key_alone_is_enough(self):
+        with patch.dict("os.environ", AI_MODEL="", AI_PRICE=""):
+            ai.ask("", "", {"language": str})
+        self.assertEqual((PlayedOpenAI.seen[0]["model"], PlayedOpenAI.seen[0]["reasoning"]), (ai.MODEL, {"effort": "low"}))
+        self.assertNotIn("temperature", PlayedOpenAI.seen[0])  # OpenAI refuses it when the model thinks
+        self.assertAlmostEqual(ai.status()["usd"], 0.15)  # one million in at 0.10, 100,000 out at 0.50
+
+    def test_another_model_without_a_price_counts_too_much_and_not_too_little(self):
         with patch.dict("os.environ", AI_PRICE="", AI_BUDGET_USD=""):
             ai.ask("", "", {"language": str})
             self.assertEqual((ai.status()["usd"], ai.status()["limit"]), (15, 5))

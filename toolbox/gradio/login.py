@@ -11,6 +11,7 @@ APP_USER and APP_PASSWORD are settings of the host. On your own computer they co
 import hashlib
 import hmac
 import os
+import re
 import time
 from pathlib import Path
 from urllib.parse import parse_qs
@@ -20,13 +21,20 @@ from starlette.requests import Request
 from starlette.responses import HTMLResponse, RedirectResponse, Response
 from starlette.routing import Route
 
-PAGE = Path(__file__).resolve().parents[1] / "frontend" / "sign_in.html"
+FRONTEND = Path(__file__).resolve().parents[1] / "frontend"
 COOKIE = "app_session"
 STAY = 90 * 24 * 60 * 60  # seconds a device stays signed in, counted from the last visit
 TRIES, PAUSE = 5, 60      # after five wrong tries, wait a minute
 SHORTEST = 12             # letters of the password
 LONGEST = 2000            # letters of a whole sign-in form, so that nobody can fill the memory
-OPEN = {"/sign-in", "/sign-out", "/gradio_api/startup-events"}  # the last one is Gradio's own start check
+# what opens without the sign-in: its own pages, Gradio's start check and the font of the page
+OPEN = re.compile(r"/sign-in|/sign-out|/gradio_api/startup-events|/gradio_api/file=frontend/fonts/\w[\w-]*\.(?:woff2|ttf)")
+
+
+def html(problem=""):
+    """The sign-in page in the look of the app: the colours, corners and the font come from theme.css."""
+    page, theme = ((FRONTEND / name).read_text(encoding="utf-8") for name in ("sign_in.html", "theme.css"))
+    return re.sub(r"/\*THEME.*?\*/", lambda _: theme, page).replace("<!--PROBLEM-->", problem)
 
 
 class Login:
@@ -54,7 +62,7 @@ class Login:
         return answer
 
     def page(self, problem="", status=200):
-        return HTMLResponse(PAGE.read_text(encoding="utf-8").replace("<!--PROBLEM-->", problem), status, headers={"Cache-Control": "no-store"})
+        return HTMLResponse(html(problem), status, headers={"Cache-Control": "no-store"})
 
     async def sign_in(self, request):
         if request.method != "POST":
@@ -89,7 +97,7 @@ class Door:
         self.app, self.login = app, login
 
     async def __call__(self, scope, receive, send):
-        if scope["type"] == "lifespan" or scope["path"] in OPEN:
+        if scope["type"] == "lifespan" or OPEN.fullmatch(scope["path"]):
             return await self.app(scope, receive, send)
         request = Request(scope) if scope["type"] == "http" else None
         if request and self.login.signed_in(request):

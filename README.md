@@ -1,11 +1,52 @@
 # My ways of working
 
-**The starting point for all my projects: my ways of working, a small team of AI agents, my tools and my design style, in one repo that you can copy.**
+**Say your idea in one sentence. Get an app that works, and keep every decision in your hand.**
 
-For Claude Code, Codex and other AI tools. Made for me and my friends, for personal use.
+**What it is:** a template for new projects with Claude Code, Codex and other AI tools. You copy it once for each project.
 
-## What this is
-A template. You copy it, say your idea in one sentence, and the AI asks, plans, builds and checks. It knows from the first minute:
+**How it works:** the AI asks a few questions, makes a plan and builds it in small steps. After each step you look at the result and say yes or no.
+
+**What is in it for you:**
+
+- **You do not start at zero.** Screens for the phone, a sign-in, a database, workflows, checks and the way online are ready and tested.
+- **You explain less.** The AI already knows how to plan, build, test and design. Every question comes with a suggestion, so "yes" is mostly enough.
+- **You stay in control without reading code.** You get short messages and pictures. Nothing goes into the real version without your yes.
+- **You save time and tokens.** Few agents with short tasks, and checks that take seconds instead of minutes.
+- **You find everything again.** Every project looks the same inside. Stop today, go on in a month, also with another AI.
+
+**Tried on the first day** with an invented idea and played answers: an app that remembers who has my drill. The AI asked 14 questions, drew three looks, planned seven small steps and built four of them so far. Its reviewer found 3 mistakes that 56 green checks had missed. The 21 weak points that two fresh AIs named are repaired here.
+
+Made for me and my friends, for personal use.
+
+---
+
+## Start in 3 steps
+
+### 1. Copy it
+Open **[Use this template](https://github.com/ayhandemir7-LSSBB/my-ways-of-working/generate)**, type a name and choose who may see it. GitHub suggests "Public", so switch to "Private" when your idea is not for everybody.
+
+<img src="screenshots/start.png" width="520" alt="On GitHub: the green button Use this template with Create a new repository, and the field for the name with the example news-in-two-minutes.">
+
+### 2. Open it and say yes
+Open the new repo in Claude Code or Codex and trust the folder. In Codex also type `/hooks` and trust the hooks. Without this the guard is off.
+
+Is the repo private, and you use Claude on the phone or in the browser? Then Claude cannot see it yet. Open [GitHub > Settings > Applications](https://github.com/settings/installations), choose Claude, then Configure, and add the repo.
+
+<img src="screenshots/trust.png" width="520" alt="Claude Code asks: Trust this folder? The answer is yes. Then the first sentence: Do card START-01, my idea is an app that reads me the news in two minutes.">
+
+### 3. Say your idea
+One sentence is enough. Three examples:
+
+> Do card START-01. My idea: an app that reads me the news in two minutes.
+
+> Do card START-01. My idea: an n8n flow that sorts the mails of our sports club and writes a draft for each answer.
+
+> Do card START-01. My idea: find out which of our three channels brings the cheapest orders. I have a CSV file.
+
+In a hurry? Say **"Take your suggestions"** to shorten the questions, or **"Skip the look"** to keep the neutral starter look. What always stays: a plan with cards, the checks, the guard and your yes before a merge.
+
+## What is inside
+The AI knows all this from the first minute:
 
 | What | In short |
 | --- | --- |
@@ -32,44 +73,20 @@ On 1 January 2027, together with Claude, from my own finished projects and not f
 2. **Test the tests.** Put mistakes into the code on purpose and see which tests notice them.
 3. **Set up the structure and the team.** Folders, board and cards follow my best organised projects. The agents got clear jobs, short tasks, a place for their messages and a limit for tokens.
 4. **Collect my tools and my style.** Read the rules, workflows, notebooks, screens and decisions of my projects, and the corrections I had to repeat.
-5. **Build and try.** The ready programs, notebooks and workflows all ran before they came in here. Every rule that can be measured has a check.
+5. **Build and try.** The ready programs, notebooks and workflows all ran before they came in here. Every rule that can be measured has a check. Then a fresh AI built an invented app with it, and its problems were repaired.
 
 | Counted | Number |
 | --- | --- |
 | My projects that went in | 14, with 902 files |
 | Test runs and deploys measured | 193 and 66 |
-| Mistakes put in on purpose | 3,429 in Career Desk, 186 in this repo |
-| Tools | 14 guides and 22 ready files. The workflow ran in a real n8n, the database on a real Postgres |
+| Mistakes put in on purpose | 3,429 in Career Desk, 208 in this repo |
+| Tools | 15 guides and 28 ready files. The workflow ran in a real n8n, the database on a real Postgres |
 | Mistakes the reviewer agent found at the end | 10, although all checks were green. It needed 124,000 tokens |
+| First test project | 1 invented app. Two fresh AIs named 21 weak points, all are repaired. After the first repairs the kick-off needed 61 tool calls instead of 106 |
 | Tokens for judging the tests | 1.76 million, by 16 small agents |
 | Tokens for the style and the tools | 18.7 million. 97% of them were the same text, read again with every step |
 
 The tokens of the other parts were not counted. What the numbers taught me is now a rule: few agents, short tasks and a fresh session for every card.
-
----
-
-## Start in 3 steps
-
-### 1. Copy it
-Open **[Use this template](https://github.com/ayhandemir7-LSSBB/my-ways-of-working/generate)** and type a name. You have to be signed in to GitHub.
-
-<img src="screenshots/start.png" width="520" alt="On GitHub: the green button Use this template with Create a new repository, and the field for the name with the example news-in-two-minutes.">
-
-### 2. Open it and say yes
-Open the new repo in Claude Code or Codex and trust the folder. In Codex also type `/hooks` and trust the hooks. Without this the guard is off.
-
-<img src="screenshots/trust.png" width="520" alt="Claude Code asks: Trust this folder? The answer is yes. Then the first sentence: Do card START-01, my idea is an app that reads me the news in two minutes.">
-
-### 3. Say your idea
-One sentence is enough. Three examples:
-
-> Do card START-01. My idea: an app that reads me the news in two minutes.
-
-> Do card START-01. My idea: an n8n flow that sorts the mails of our sports club and writes a draft for each answer.
-
-> Do card START-01. My idea: find out which of our three channels brings the cheapest orders. I have a CSV file.
-
-In a hurry? Say **"Take your suggestions"** to shorten the questions, or **"Skip the look"** to keep the neutral starter look. What always stays: a plan with cards, the checks, the guard and your yes before a merge.
 
 ---
 
@@ -134,8 +151,9 @@ All rules: [docs/design.md](docs/design.md). All parts: start the app and open t
 | --- | --- |
 | Screens | [Gradio](toolbox/gradio/guide.md), with a tested sign-in |
 | AI | [One door to a model](toolbox/ai_model/guide.md) with a monthly limit, [LangGraph and LangChain](toolbox/langgraph/guide.md), [answers from documents](toolbox/rag/guide.md), [evaluation with LangSmith](toolbox/evaluation/guide.md) |
-| Connect apps | [n8n](toolbox/n8n/guide.md), [Airtable](toolbox/airtable/guide.md), [Notion](toolbox/notion/guide.md) |
-| Work with data | [VS Code and notebooks](toolbox/notebooks/guide.md), [analysis and Tableau](toolbox/analysis/guide.md), [Neon](toolbox/neon/guide.md) |
+| Keep the data | [Neon](toolbox/neon/guide.md), or [Airtable](toolbox/airtable/guide.md) when you also want to change them by hand |
+| Connect apps | [n8n](toolbox/n8n/guide.md), [Notion](toolbox/notion/guide.md) |
+| Work with data | [VS Code and notebooks](toolbox/notebooks/guide.md), [analysis and Tableau](toolbox/analysis/guide.md) |
 | Put it online | [Render and Docker](toolbox/docker_render/guide.md), [demo page](toolbox/demo_page/guide.md) |
 | Show it | [README, slides, video](toolbox/presenting/guide.md) |
 
@@ -195,7 +213,7 @@ Open your project in Claude Code or Codex and paste this:
 
 The AI then works like this:
 1. Start the branch `setup/ways-of-working`. Main stays as it is.
-2. Copy `AGENTS.md`, `CLAUDE.md`, `board.md`, `.claude/`, `.codex/`, `.github/`, `.vscode/`, `docs/`, `logs/`, `decisions/`, `compliance/`, and from `tests/` everything except `test_app.py` and `test_design.py`. From `toolbox/` only the tools that the project uses, and `toolbox/README.md` with the rows of these tools. Leave out the README with its pictures, the starter app and card START-01, also on the board.
+2. Copy `AGENTS.md`, `CLAUDE.md`, `board.md`, `.claude/`, `.codex/`, `.github/`, `.vscode/`, `docs/`, `logs/`, `decisions/`, `compliance/`, and from `tests/` everything except `test_app.py` and `test_design.py`. Copy `toolbox/` too and run `python3 toolbox/keep.py` with the names of the tools that the project uses. Leave out the README with its pictures, the starter app and card START-01, also on the board.
 3. Keep every file the project already has. If both have the same file, show the owner the difference and wait for the decision. The old rules of the project win until then.
 4. Move and change no code. Add the folders of the project to the table in `AGENTS.md`.
 5. Fill in project, stack and commands from what is there, and fit `.github/workflows/tests.yml` to the packages of the project. Put the open work on the board, one spec per card.

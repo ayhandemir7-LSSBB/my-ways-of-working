@@ -1,0 +1,5 @@
+/* The idea: the board in a station. Exact and fast. */
+#app { --ink: #10264d; --mute: #4b5d80; --paper: #e9eef6; --card: #ffffff; --line: #c2cfe4; --edge: #7f90b0; --track: #d4deed; --accent: #0a58ca; --accent-soft: #ffdf70;
+  --font: Menlo, "Liberation Mono", monospace; --size: 16px; --corner: 7px; --corner-card: 7px; --corner-pill: 10px; }
+/* The one detail: a yellow strip on the left, like the sign of a platform */
+#app .item { border-left: 8px solid var(--accent-soft); }

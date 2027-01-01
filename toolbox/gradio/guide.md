@@ -28,7 +28,7 @@ Gradio's own `auth=` forgets every device when a free server sleeps, and its pag
 | File | Goes to |
 | --- | --- |
 | `login.py` | `backend/login.py` |
-| `sign_in.html` | `frontend/sign_in.html`, with the colours of `theme.css` |
+| `sign_in.html` | `frontend/sign_in.html`. Its look comes from `theme.css` by itself |
 | `test_login.py` | `tests/test_login.py`. Add `test_login` to `ALONE` in `tests/run.py` |
 
 In `app.py`: `from backend import login`, then `start(app_kwargs=login.door())`. Set `APP_USER` and `APP_PASSWORD`, at least twelve letters. One user, one password. More people with different rights need a real service for accounts.

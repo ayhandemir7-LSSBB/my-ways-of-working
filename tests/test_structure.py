@@ -23,9 +23,9 @@ def files():
 
 
 def cards():
-    """The rows of the board as [card, what, status, next step]."""
+    """The rows of the board as [card, status, next step, spec]."""
     rows = [[cell.strip() for cell in line.strip("| \n").split("|")] for line in read("board.md").splitlines() if line.startswith("| [")]
-    return [[re.sub(r"\[(.+?)\]\(.+", r"\1", row[0]), *row[1:], re.search(r"\((.+?)\)", row[0])[1]] for row in rows]
+    return [[re.sub(r"\[(.+?)\]\(.+", r"\1", row[0]), *row[1:], re.search(r"\((.+?)\)", row[0])[1]] for row in rows if len(row) == 3]
 
 
 class Structure(unittest.TestCase):
@@ -40,11 +40,19 @@ class Structure(unittest.TestCase):
         specs = {name for name in files() if name.startswith("specs/")}
         self.assertEqual(on_board ^ specs, set(), "The board and the folder specs/ do not match.")
 
+    def test_every_spec_has_its_five_parts(self):
+        for name in files():
+            # the maps and questions of /wayfinder have a form of their own
+            if name.startswith("specs/") and not re.search(r"^(Type:|## Fog)", read(name), re.M):
+                for part in ("**Goal:**", "**Input:**", "**Output:**", "## Done when", "## Not in scope"):
+                    with self.subTest(spec=name, part=part):
+                        self.assertIn(part, read(name))
+
     def test_every_status_is_one_of_the_five(self):
-        self.assertEqual({card[2] for card in cards()} - STATUS, set())
+        self.assertEqual({card[1] for card in cards()} - STATUS, set())
 
     def test_the_kickoff_leaves_no_gap(self):
-        status = next((card[2] for card in cards() if card[0] == "START-01"), "To do")
+        status = next((card[1] for card in cards() if card[0] == "START-01"), "To do")
         project = read("AGENTS.md").split("## Project")[1].split("\n## ")[0]
         if status in ("Review", "Done"):
             self.assertNotRegex(project, r"<[^>]+>", "Fill in the project part of AGENTS.md.")
@@ -53,6 +61,12 @@ class Structure(unittest.TestCase):
         # Every agent pays for these files with tokens, each time it starts.
         for name, limit in {"AGENTS.md": 130, "CLAUDE.md": 200, "docs/agents/task.md": 30}.items():
             self.assertLessEqual(len(read(name).splitlines()), limit, name)
+
+    def test_the_limit_of_steps_is_the_same_in_the_setting_and_in_the_words(self):
+        for agent in ("planner", "builder", "reviewer"):  # Claude Code obeys the setting, Codex reads only the words
+            setting, words = read(f".claude/agents/{agent}.md").split("---\n", 2)[1:]
+            limit = re.search(r"^maxTurns: (\d+)$", setting, re.M)
+            self.assertTrue(limit and f"You have {limit[1]} steps" in words, agent)
 
     def test_claude_code_and_codex_have_the_same_agents(self):
         claude = {file.stem for file in (ROOT / ".claude/agents").glob("*.md")}

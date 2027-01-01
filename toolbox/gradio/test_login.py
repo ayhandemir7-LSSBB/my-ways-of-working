@@ -54,6 +54,13 @@ class SignIn(unittest.TestCase):
         self.assertGreater(tried, 100)  # else the addresses were not found
         self.assertEqual(found, {"GET /sign-in": 200, "GET /sign-out": 303, "GET /": 303, "GET /gradio_api/startup-events": 200})
 
+    def test_without_signing_in_only_the_font_of_the_page_opens(self):
+        self.assertIn("--paper:", self.ask.get("/sign-in").text)  # the look of the app
+        for file, closed in {"fonts/Name.woff2": False, "fonts/../theme.css": True, "fonts/..%2Ftheme.css": True, "fonts/a/Name.woff2": True, "theme.css": True}.items():
+            with self.subTest(file):
+                code = self.ask.get(f"/gradio_api/file=frontend/{file}").status_code
+                self.assertEqual(code == 401, closed, code)
+
     def test_a_wrong_name_or_password_stays_outside(self):
         for user, password in ((USER, "wrong"), ("Somebody", PASSWORD), ("", "")):
             answer = self.ask.post("/sign-in", data={"user": user, "password": password})

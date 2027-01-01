@@ -3,7 +3,7 @@
   "nodes": [
     {
       "parameters": {
-        "content": "## Main flow\n1. Import **Error handler** first. Choose it in this workflow under **Settings > Error workflow**.\n2. Make a **Header Auth** credential: name `X-App-Secret`, value a long random text. Choose it in **Request from the app**. The app sends the same text.\n3. Choose your **OpenAI** credential and model in **OpenAI model**.\n4. Press **Test by hand**. Then **Publish**, because the app calls only the published version.\n5. After every change: publish again and export this file into `n8n/`.",
+        "content": "## Main flow\n1. Import **Error handler** first. Choose it in this workflow under **Settings > Error workflow**.\n2. Make a **Header Auth** credential: name `X-App-Secret`, value a long random text. Choose it in **Request from the app**. The app sends the same text.\n3. Choose your **OpenAI** credential in **OpenAI model**. The model is GPT-6 Luna.\n4. Press **Test by hand**. Then **Publish**, because the app calls only the published version.\n5. After every change: publish again and export this file into `n8n/`.",
         "width": 640,
         "height": 215,
         "color": 7
@@ -177,12 +177,12 @@
       "parameters": {
         "model": {
           "__rl": true,
-          "value": "",
-          "mode": "list",
-          "cachedResultName": ""
+          "value": "gpt-6-luna",
+          "mode": "id"
         },
         "options": {
-          "temperature": 0.2
+          "modelSupportsReasoning": true,
+          "reasoningEffort": "low"
         }
       },
       "id": "ae97ba94-d0ed-482f-8f6d-05584ef8aa38",

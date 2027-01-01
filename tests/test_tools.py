@@ -1,8 +1,13 @@
 """The files that no program of this repo opens by itself: n8n flows, notebooks, starter files and the links of the guides."""
 import json
 import re
+import shutil
+import subprocess
+import sys
+import tempfile
 import unittest
 from collections import Counter
+from pathlib import Path
 
 from tests.test_structure import ROOT, files, read
 
@@ -56,6 +61,34 @@ class Tools(unittest.TestCase):
                     if not re.match(r"https?:|mailto:|#", link):
                         with self.subTest(file=name, link=link):
                             self.assertTrue(((ROOT / name).parent / link.split("#")[0]).exists())
+
+    def test_nobody_names_a_tool_that_is_gone(self):
+        for name in files():
+            if name.endswith((".md", ".py", ".yml", ".json")):
+                for tool in re.findall(r"\btoolbox/([\w.]+)", read(name)):
+                    with self.subTest(file=name, tool=tool):
+                        self.assertTrue((ROOT / "toolbox" / tool.rstrip(".")).exists())
+
+    def test_the_kickoff_can_drop_the_tools_it_does_not_need(self):
+        with tempfile.TemporaryDirectory() as folder:
+            copy = Path(folder) / "toolbox"
+            shutil.copytree(ROOT / "toolbox", copy)
+            tools = sorted(guide.parent.name for guide in copy.glob("*/guide.md"))
+            keep = [sys.executable, str(copy / "keep.py")]
+            self.assertNotEqual(subprocess.run([*keep, tools[0], "typo"], capture_output=True).returncode, 0)
+            self.assertEqual(len(list(copy.glob("*/"))), len(tools), "A wrong name must delete nothing")
+            subprocess.run([*keep, tools[0]], check=True, capture_output=True)
+            self.assertEqual([part.name for part in copy.iterdir() if part.is_dir()], tools[:1])
+            self.assertEqual(set(re.findall(r"\]\((\w+)/guide\.md\)", (copy / "README.md").read_text(encoding="utf-8"))), set(tools[:1]))
+
+    def test_all_ready_files_use_the_same_model(self):
+        door = next((name for name in files() if name.endswith("/ai.py")), None)
+        if door:
+            standard = re.search(r'^MODEL, PRICE = "([^"]+)"', read(door), re.M)[1]
+            for name in files():
+                if re.match(r"(toolbox|backend|n8n|notebooks)/.+\.(py|json|ipynb)$", name):
+                    with self.subTest(name):
+                        self.assertEqual(set(re.findall(r"\bgpt-\d[\w.-]*", read(name))) - {standard}, set())
 
     def test_every_tool_has_a_short_guide_and_is_in_the_overview(self):
         found = {name.split("/")[1] for name in files() if re.match(r"toolbox/[^/]+/", name)}

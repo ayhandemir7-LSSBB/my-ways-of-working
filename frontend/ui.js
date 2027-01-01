@@ -151,7 +151,7 @@ function menu(opener, items) {
   };
   for (const [text, run, tone = ''] of items) {
     const item = make(`<button type="button" role="menuitem" class="${tone}">${safe(text)}</button>`);
-    item.onclick = () => { close(); run(); };
+    item.onclick = () => { if (!box.matches('.open')) return; close(); run(); }; // it needs a moment to go away, and a double tap must not run twice
     box.append(item);
   }
   app.append(box);
@@ -174,6 +174,7 @@ function sheet(title, fill) {
   const from = document.activeElement, shade = make('<div class="shade"></div>'), behind = $$('.screen, .nav');
   const box = make(`<form class="sheet" role="dialog" aria-modal="true" aria-label="${safe(title)}" tabindex="-1" novalidate><header><h2>${safe(title)}</h2><button type="button" class="button quiet"><span>Close</span></button></header><div class="body"></div><p class="wrong" role="alert"></p></form>`);
   const close = () => {
+    box.inert = true; // the form needs a moment to go away, and a second tap must not save twice
     shade.classList.remove('open');
     box.classList.remove('open');
     app.removeEventListener('keydown', escape);
@@ -182,7 +183,11 @@ function sheet(title, fill) {
     if (from?.isConnected) from.focus({ preventScroll: true });
   };
   const escape = event => { if (event.key === 'Escape' && !$('.menu.open')) close(); };
-  const wrong = text => $('.wrong', box).textContent = text || '';
+  const wrong = text => {
+    const line = $('.wrong', box);
+    line.textContent = text || '';
+    if (text) line.scrollIntoView({ block: 'nearest' }); // with the keyboard of the phone open nobody would see it
+  };
   shade.onclick = $('header button', box).onclick = close;
   box.onsubmit = event => event.preventDefault();
   behind.forEach(n => n.inert = true);
