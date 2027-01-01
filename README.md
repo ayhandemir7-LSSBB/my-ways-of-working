@@ -211,7 +211,7 @@ Open your project in Claude Code or Codex and paste this:
 
 The AI then works like this:
 1. Start the branch `setup/ways-of-working`. Main stays as it is.
-2. Copy `AGENTS.md`, `CLAUDE.md`, `board.md`, `.claude/`, `.codex/`, `.github/`, `.vscode/`, `docs/`, `logs/`, `decisions/`, `compliance/`, and from `tests/` everything except `test_app.py` and `test_design.py`. From `toolbox/` only the tools that the project uses, and `toolbox/README.md` with the rows of these tools. Leave out the README with its pictures, the starter app and card START-01, also on the board.
+2. Copy `AGENTS.md`, `CLAUDE.md`, `board.md`, `.claude/`, `.codex/`, `.github/`, `.vscode/`, `docs/`, `logs/`, `decisions/`, `compliance/`, and from `tests/` everything except `test_app.py` and `test_design.py`. Copy `toolbox/` too and run `python3 toolbox/keep.py` with the names of the tools that the project uses. Leave out the README with its pictures, the starter app and card START-01, also on the board.
 3. Keep every file the project already has. If both have the same file, show the owner the difference and wait for the decision. The old rules of the project win until then.
 4. Move and change no code. Add the folders of the project to the table in `AGENTS.md`.
 5. Fill in project, stack and commands from what is there, and fit `.github/workflows/tests.yml` to the packages of the project. Put the open work on the board, one spec per card.

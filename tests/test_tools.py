@@ -82,7 +82,7 @@ class Tools(unittest.TestCase):
             self.assertEqual(set(re.findall(r"\]\((\w+)/guide\.md\)", (copy / "README.md").read_text(encoding="utf-8"))), set(tools[:1]))
 
     def test_all_ready_files_use_the_same_model(self):
-        door = next((name for name in ("toolbox/ai_model/ai.py", "backend/ai.py") if name in files()), None)
+        door = next((name for name in files() if name.endswith("/ai.py")), None)
         if door:
             standard = re.search(r'^MODEL, PRICE = "([^"]+)"', read(door), re.M)[1]
             for name in files():
