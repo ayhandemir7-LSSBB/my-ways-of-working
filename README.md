@@ -14,7 +14,7 @@
 - **You save time and tokens.** Few agents with short tasks, and checks that take seconds instead of minutes.
 - **You find everything again.** Every project looks the same inside. Stop today, go on in a month, also with another AI.
 
-**Tried on the first day** with an invented idea and played answers: an app that remembers who has my drill. The AI asked 14 questions, drew three looks, planned seven small steps and built four of them so far. Its reviewer found 3 mistakes that 56 green checks had missed. The 21 weak points that two fresh AIs named are repaired here.
+**Tried on the first day** with an invented idea and played answers: an app that remembers who has my drill. The AI asked 14 questions, drew three looks, planned seven small steps and built four of them so far. Its reviewer found 3 mistakes that 56 green checks had missed. The 21 weak points that two fresh AIs named are repaired here. **[Try the app](https://ayhandemir7-lssbb.github.io/who-has-my-drill-demo/)**, all data in it are invented.
 
 Made for me and my friends, for personal use.
 
@@ -131,6 +131,13 @@ Each card ends as a pull request: what changed, how it was checked, what could g
 
 ---
 
+## The first app made with it
+The idea: an app that remembers who has my drill. The AI planned, built and tested it with this setup. All loans are invented, so you can try everything: **[open the demo](https://ayhandemir7-lssbb.github.io/who-has-my-drill-demo/)**.
+
+<img src="screenshots/first_app.png" width="520" alt="Three real screens on a phone. Lent out: two late loans stand on top. Reminder: a friendly text in German or English, ready to copy. Returned: what came back, and when.">
+
+---
+
 ## The style is built in
 A new app looks and works like this from the first minute, on the phone and on the laptop:
 
@@ -222,7 +229,7 @@ The AI then works like this:
 
 ## Limits
 - Your project gets a copy. Later improvements here do not reach it by themselves.
-- Tested on Linux, with the Python version of a Mac and with Chrome. Not tested on Windows and not in Codex itself.
+- Tested on Linux, with the Python version of a Mac, with Chrome and in the browser of the Claude app on a Mac. Not tested on Windows, on a real iPhone and in Codex itself.
 - The ready files ran with played answers of OpenAI, LangSmith and Airtable, not with the real services. The Docker file was not built as a whole, and `render.yaml` was not used on Render in this form.
 - Other AI tools follow the rules if they read `AGENTS.md`. The agents, the guard and the automatic log work only in Claude Code and Codex.
 - The automatic log stays on your computer, because a repo can be public.
