@@ -9,6 +9,8 @@ Each app gets its own look. Never ship the standard look of a tool, and never co
 2. The choice fixes: one accent colour, one font, the corners, and one detail that belongs to the subject. A money app can look like a measuring instrument, a music app can show one colour per instrument.
 3. Write the choice into `frontend/theme.css`. No colour, font or size of a part anywhere else.
 
+The owner can skip this choice. Then the neutral starter look stays, and all other rules here still count.
+
 Always light, also when the phone is in dark mode. Fonts are files in `frontend/fonts/`, never loaded from another company.
 
 ## 2. Phone first

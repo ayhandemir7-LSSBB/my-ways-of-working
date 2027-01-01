@@ -4,8 +4,6 @@
 
 For Claude Code, Codex and other AI tools. Made for me and my friends, for personal use.
 
-<img src="screenshots/overview.png" width="520" alt="The way from the idea to the app. You say one sentence, the AI asks. You say yes to the plan and choose a look, the AI plans, builds and checks. You look at the result, the AI merges. You put it online.">
-
 ## What this is
 A template. You copy it, say your idea in one sentence, and the AI asks, plans, builds and checks. It knows from the first minute:
 
@@ -70,6 +68,8 @@ One sentence is enough. Three examples:
 > Do card START-01. My idea: an n8n flow that sorts the mails of our sports club and writes a draft for each answer.
 
 > Do card START-01. My idea: find out which of our three channels brings the cheapest orders. I have a CSV file.
+
+In a hurry? Say **"Take your suggestions"** to shorten the questions, or **"Skip the look"** to keep the neutral starter look. What always stays: a plan with cards, the checks, the guard and your yes before a merge.
 
 ---
 
