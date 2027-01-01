@@ -24,7 +24,7 @@
 ## Rules
 - Course work: do what the brief asks, in its order and with its templates, and nothing more. Several parts mean several notebooks, `01_…` to `05_…`, and each reads the files of the one before from `outputs/`.
 - The same start for everything with chance: `np.random.default_rng(42)`.
-- Keys come from `.env` in the code. Never print them, and look at the outputs before you commit.
+- Keys come from `.env`: `from dotenv import load_dotenv; load_dotenv()`. Never print them, and look at the outputs before you commit.
 - A notebook only for trying things is called `workbench_….ipynb`. Git ignores it.
 - For n8n a notebook may write and check the workflow file. It never starts n8n.
 

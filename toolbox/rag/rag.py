@@ -8,8 +8,10 @@ langchain-text-splitters and pypdf. The store lives in memory. For many document
 import os
 import re
 import sys
+from collections import Counter
 from pathlib import Path
 
+from dotenv import load_dotenv
 from langchain_core.documents import Document
 from langchain_core.vectorstores import InMemoryVectorStore
 from langchain_openai import ChatOpenAI, OpenAIEmbeddings
@@ -39,10 +41,12 @@ def read(folder):
 
 
 def cut(documents):
-    """Passages of about 1,000 letters that overlap a little. The fixed id makes a second upload safe."""
-    passages = RecursiveCharacterTextSplitter(chunk_size=1000, chunk_overlap=150).split_documents(documents)
-    for number, passage in enumerate(passages):
-        passage.id = f"{passage.metadata['source']}-{number}"
+    """Passages of about 1,000 letters that overlap a little. The same file gets the same ids, so a second upload makes no doubles."""
+    passages, count = RecursiveCharacterTextSplitter(chunk_size=1000, chunk_overlap=150).split_documents(documents), Counter()
+    for passage in passages:
+        source = passage.metadata["source"]
+        passage.id = f"{source}-{count[source]}"
+        count[source] += 1
     return passages
 
 
@@ -69,6 +73,7 @@ def answer(question, store, model):
 
 
 if __name__ == "__main__":
+    load_dotenv()  # the keys from .env
     folder, question = sys.argv[1:]
     # the passages are short, so nobody has to count their tokens first
     store = InMemoryVectorStore(OpenAIEmbeddings(model="text-embedding-3-small", check_embedding_ctx_length=False))

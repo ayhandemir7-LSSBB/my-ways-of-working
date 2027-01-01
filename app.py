@@ -8,10 +8,13 @@ from pathlib import Path
 
 os.environ.setdefault("GRADIO_ANALYTICS_ENABLED", "False")  # before the import, so Gradio reports nothing
 import gradio as gr
+from dotenv import load_dotenv
 
 from backend import actions
 
 FRONTEND = Path(__file__).resolve().parent / "frontend"
+# people may zoom by hand, and the page reaches under the round corners of a phone
+VIEWPORT = '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">'
 
 
 def read(*names):
@@ -31,10 +34,11 @@ def start(**more):
                 js_on_load="(() => {\n" + read("icons.js", "ui.js", "app.js") + "\n})();")
     host, port = address()
     # the styles go into head: Gradio rewrites what it gets as css
-    return page, page.launch(server_name=host, server_port=port, head=f"<style>{read('theme.css', 'ui.css')}</style>",
+    return page, page.launch(server_name=host, server_port=port, head=VIEWPORT + f"<style>{read('theme.css', 'ui.css')}</style>",
                              theme=gr.themes.Base(font="sans-serif", font_mono="monospace"),  # no fonts from another company
                              footer_links=[], ssr_mode=False, **more)
 
 
 if __name__ == "__main__":
+    load_dotenv(FRONTEND.parent / ".env")  # the keys on your own computer. Online the host sets them, and the tests never see them
     start()

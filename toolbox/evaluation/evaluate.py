@@ -5,10 +5,13 @@ Without LangSmith the results are in outputs/. With LANGSMITH_API_KEY they are a
 Put it to use: golden_set.csv into data/ (real cases into private/), this file into tests/ or the root. Change answer().
 """
 import csv
+import hashlib
 import os
 import sys
 import time
 from pathlib import Path
+
+from dotenv import load_dotenv
 
 ROOT = Path(__file__).resolve().parent
 SET = ROOT / "golden_set.csv"
@@ -50,9 +53,10 @@ def report(name, rows):
 
 
 def to_langsmith(name):
-    """The same cases as an experiment in LangSmith. The EU has its own address, see LANGSMITH_ENDPOINT."""
+    """The same cases as an experiment in LangSmith. The texts of the cases go there, so no private ones without the owner's yes."""
     from langsmith import Client
-    client, title = Client(), "golden-set"
+    # a changed set gets a new name: only runs with the same cases can be compared
+    client, title = Client(), "golden-set-" + hashlib.sha256(SET.read_bytes()).hexdigest()[:8]
     if not client.has_dataset(dataset_name=title):
         cases = list(csv.DictReader(SET.open(encoding="utf-8")))
         data = client.create_dataset(title)
@@ -65,6 +69,7 @@ def to_langsmith(name):
 
 
 if __name__ == "__main__":
+    load_dotenv(ROOT / ".env")
     name = sys.argv[1] if len(sys.argv) > 1 else "test run"
     report(name, run(name))
     if os.getenv("LANGSMITH_API_KEY"):

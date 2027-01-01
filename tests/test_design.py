@@ -24,7 +24,7 @@ SIZES = {"phone": dict(viewport={"width": 390, "height": 844}, has_touch=True, i
 
 # Runs in the browser and returns the problems of what is visible right now, in words
 MEASURE = """phone => {
-  const app = document.querySelector('#app'), problems = [], width = innerWidth;
+  const app = document.querySelector('#app') || document.body, problems = [], width = innerWidth;
   const name = n => '"' + (n.innerText || n.ariaLabel || n.placeholder || n.className || n.tagName).trim().split('\\n')[0].slice(0, 40) + '"';
   const seen = n => n.checkVisibility({visibilityProperty: true}) && n.getClientRects().length > 0;
   const inMovingRow = n => n.closest('.pills') && !n.matches('.pills');
@@ -47,6 +47,10 @@ MEASURE = """phone => {
   }
   for (const row of all.filter(n => n.matches('.row'))) {
     const boxes = [...row.children].map(n => n.getBoundingClientRect());
+    if (row.querySelector(':scope > .field')) { // a field has its name above, so only the lower line counts
+      if (boxes.some(b => Math.abs(b.bottom - boxes[0].bottom) > 1)) problems.push('A field and its button are not on one line: ' + name(row));
+      continue;
+    }
     if (boxes.some(b => Math.abs(b.top - boxes[0].top) > 1 || Math.abs(b.height - boxes[0].height) > 1 || Math.abs(b.width - boxes[0].width) > 1)) problems.push('The buttons of a row differ: ' + name(row));
   }
   for (const line of all.filter(n => n.matches('.columns'))) {
@@ -80,7 +84,7 @@ class Theme(unittest.TestCase):
 
 
 @unittest.skipUnless(sync_playwright or os.getenv("CI"), "Needs requirements-dev.txt")
-class Design(unittest.TestCase):
+class InBrowser(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.play = sync_playwright().start()
@@ -92,6 +96,80 @@ class Design(unittest.TestCase):
                 raise
             raise unittest.SkipTest("Needs Google Chrome") from None
         cls.addClassCleanup(cls.browser.close)
+
+
+class Parts(InBrowser):
+    """The building blocks of ui.js without the app, so these checks stay when the starter app goes."""
+
+    def open(self, script):
+        window = self.browser.new_context(**SIZES["phone"])
+        self.addCleanup(window.close)
+        view = window.new_page()
+        view.clock.install()  # the time moves only when a check says so
+        style, parts = app.read("theme.css", "ui.css"), app.read("icons.js", "ui.js")
+        view.set_content(f"<style>{style}</style><div id=app><section class=screen></section></div><script>window.log = [];"
+                         f"const element = document.body, server = {{command: async () => ({{error: 'Please try tomorrow.'}})}};"
+                         f"{parts};const view = $('.screen');{script}</script>")
+        return view
+
+    def test_holding_works_once_and_again_after_a_problem(self):
+        view = self.open("view.append(hold('Hold to delete', async () => { log.push('deleted'); if (log.length < 2) throw 0; }));")
+        view.evaluate("addEventListener('unhandledrejection', event => event.preventDefault())")
+        view.locator(".hold").focus()
+
+        def hold(time):
+            view.keyboard.down("Enter")
+            view.clock.run_for(time)
+            view.keyboard.down("Enter")  # a key that stays down repeats itself
+            view.clock.run_for(1000 if time > 900 else 0)
+            view.keyboard.up("Enter")
+            view.clock.run_for(2000)
+            return view.evaluate("[log.length, !!$('.hold.on, .hold.done')]")
+
+        self.assertEqual(hold(500), [0, False], "Let go too early: nothing happens, also later")
+        self.assertEqual(hold(1000), [1, False], "One hold is one action")
+        self.assertEqual(hold(1000), [2, False], "After a problem it can be held again")
+
+    def test_a_second_tap_does_not_disturb_the_progress(self):
+        view = self.open("view.append(button('Update', '', box => progress(box, 2, k => new Promise(done => log.push(done)), 'Ready')));")
+        box = view.get_by_role("button")
+        box.click()
+        view.evaluate("log[0]()")
+        view.get_by_text("1 of 2").wait_for()
+        box.click()
+        self.assertEqual(view.evaluate("[log.length, $('.button em').style.transform]"), [2, "scaleX(0.5)"])
+        view.evaluate("log[1]()")
+        view.get_by_text("Ready").wait_for()
+        view.clock.run_for(1500)
+        self.assertEqual(box.inner_text(), "Update")
+
+    def test_the_keyboard_of_the_phone_does_not_cover_a_form(self):
+        view = self.open("sheet('New', body => body.append(button('Save', 'main wide', () => {})));")
+        view.wait_for_function(STILL)
+        view.evaluate("""Object.defineProperties(visualViewport, {height: {value: 500}, offsetTop: {value: 0}});
+                         visualViewport.dispatchEvent(new Event('resize'))""")
+        view.wait_for_function(STILL)
+        self.assertLessEqual(view.evaluate("$('.sheet').getBoundingClientRect().bottom"), 500)
+
+    def test_a_tap_on_the_next_row_opens_its_menu(self):
+        view = self.open("""for (const n of ['A', 'B']) { const box = button(n, '', () => menu(box, [['Change ' + n, () => {}]])); view.append(box); }""")
+        view.get_by_role("button", name="A").click()
+        view.get_by_role("button", name="B").click()
+        self.assertEqual(view.locator(".menu.open").all_inner_texts(), ["Change B"])
+
+    def test_a_job_that_fails_says_why_and_the_button_works_again(self):
+        view = self.open("""const place = make('<div></div>');
+            view.append(button('Start', '', box => attempt(box, () => steps(place, 'Job', [['One', 60], ['Two', 60]], () => send('job')))), place);""")
+        view.get_by_role("button").click()
+        view.locator(".steps .stop").wait_for()
+        self.assertIn("Please try tomorrow.", view.locator(".steps").inner_text())
+        self.assertIsNone(view.get_by_role("button").get_attribute("aria-busy"))
+
+
+class Design(InBrowser):
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
         cls.page, (_, cls.url, _) = app.start(prevent_thread_lock=True, quiet=True)
         cls.addClassCleanup(cls.page.close)
         shutil.rmtree(LOOK, ignore_errors=True)
@@ -109,6 +187,8 @@ class Design(unittest.TestCase):
                 view.on("pageerror", lambda error, errors=errors: errors.append(str(error)))
                 view.goto(self.url)
                 view.locator("#app .nav button").first.wait_for()
+                zoom = view.locator("meta[name=viewport]").last.get_attribute("content")
+                self.assertNotRegex(zoom, "maximum-scale|user-scalable", "People must be able to zoom by hand")
                 tabs = view.locator("#app .nav button")
                 self.assertGreater(tabs.count(), 0)
                 for number in range(tabs.count()):
@@ -116,6 +196,12 @@ class Design(unittest.TestCase):
                     tabs.nth(number).click()
                     view.locator("#app .waiting").first.wait_for(state="detached")
                     self.check(view, size, name)
+                    for opener, part in ((".search .round", "search"), ("[aria-haspopup=menu]", "menu")):
+                        place = view.locator(f"#app .screen:visible {opener}").first
+                        if place.count():  # what opens only after a tap
+                            place.click()
+                            self.check(view, size, f"{name}_{part}")
+                            view.keyboard.press("Escape")
                     main = view.locator("#app .screen:visible .head .button.main")
                     if main.count() == 1:  # the form behind the main button
                         main.click()
@@ -124,6 +210,18 @@ class Design(unittest.TestCase):
                             view.keyboard.press("Escape")
                             view.locator("#app .sheet").wait_for(state="detached")
                 self.assertEqual(errors, [], f"{size}: the browser reports an error")
+
+    def test_the_sign_in_page_follows_the_rules(self):
+        page = ROOT / "frontend" / "sign_in.html"
+        if not page.exists():
+            self.skipTest("This project has no sign-in page")
+        for size, device in SIZES.items():
+            with self.browser.new_context(**device) as window:
+                view = window.new_page()
+                view.goto(page.as_uri())
+                view.screenshot(path=LOOK / f"{size}_sign_in.png")
+                with self.subTest(size=size):
+                    self.assertEqual(view.evaluate(MEASURE, size == "phone"), [])
 
 
 if __name__ == "__main__":

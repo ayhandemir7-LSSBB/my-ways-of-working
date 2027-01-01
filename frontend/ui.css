@@ -35,6 +35,8 @@ footer { display: none !important; }
 #app .button > :not(em) { position: relative; }
 #app .row { display: flex; gap: 10px; align-items: stretch; }                        /* same height, same width, one line */
 #app .row > .button { flex: 1 1 0; min-width: 0; }
+#app .row:has(> .field) { align-items: end; }                                         /* a field and its button end on one line */
+#app .row > .field { flex: 2 1 0; min-width: 0; }
 #app .round { width: 44px; height: 44px; display: grid; place-items: center; flex: none; border-radius: 50%; }
 #app .dots::before { content: "•••"; letter-spacing: 2px; font-size: 13px; line-height: 1; padding-left: 2px; }
 
@@ -70,6 +72,7 @@ footer { display: none !important; }
 #app .field :is(input, textarea, select):focus-visible { outline: 0; border-color: var(--focus); box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 20%, transparent); }
 #app ::placeholder { color: var(--mute); opacity: 1; }
 #app .head > .search { margin-left: auto; }
+#app .head > .button { flex: none; }
 #app .search { flex: none; display: flex; align-items: center; gap: 8px; width: 48px; height: 48px; padding: 0; border-radius: 24px; background: var(--card); box-shadow: inset 0 0 0 1.5px var(--line); overflow: hidden; transition: width .26s cubic-bezier(.22, .8, .25, 1); }
 #app .search .round { margin: 0 2px; }
 #app .search input { flex: 1; min-width: 0; height: 46px; border: 0; background: none; padding: 0 14px 0 0; font-size: max(16px, var(--size)); visibility: hidden; }
@@ -117,13 +120,13 @@ footer { display: none !important; }
 #app .menu button.bad { color: var(--bad); }
 #app .shade { position: absolute; inset: 0; z-index: 7; background: var(--shade-dark); opacity: 0; transition: opacity .2s; }
 #app .shade.open { opacity: 1; }
-#app .sheet { position: absolute; z-index: 8; left: 50%; bottom: 0; width: min(100%, 520px); max-height: calc(100% - 28px); overflow-y: auto; padding: 8px 18px calc(18px + env(safe-area-inset-bottom));
+#app .sheet { position: absolute; z-index: 8; left: 50%; bottom: var(--keyboard, 0px); width: min(100%, 520px); max-height: calc(100% - 28px - var(--keyboard, 0px)); overflow-y: auto; padding: 8px 18px calc(18px + env(safe-area-inset-bottom));
   border-radius: calc(var(--corner-card) * 1.4) calc(var(--corner-card) * 1.4) 0 0; background: var(--card); transform: translate(-50%, 102%); transition: transform .26s cubic-bezier(.22, .8, .25, 1), opacity .2s; }
 #app .sheet.open { transform: translate(-50%); }
 #app .sheet:focus { outline: 0; }
 #app .sheet header { display: flex; align-items: center; justify-content: space-between; min-height: 52px; }
 #app .sheet .body > * + * { margin-top: 14px; }
-#app .notice { position: absolute; z-index: 11; left: 50%; transform: translateX(-50%); bottom: calc(92px + env(safe-area-inset-bottom)); width: max-content; max-width: calc(100% - 36px); padding: 13px 18px; border-radius: var(--corner); background: var(--ink); color: var(--on-ink); font-weight: 550; }
+#app .notice { position: absolute; z-index: 11; left: 50%; transform: translateX(-50%); bottom: calc(92px + env(safe-area-inset-bottom) + var(--keyboard, 0px)); width: max-content; max-width: calc(100% - 36px); padding: 13px 18px; border-radius: var(--corner); background: var(--ink); color: var(--on-ink); font-weight: 550; }
 
 @media (hover: hover) and (pointer: fine) {
   #app .button:not(.main, :disabled):hover, #app .round:hover, #app .menu button:hover { background: var(--track); }

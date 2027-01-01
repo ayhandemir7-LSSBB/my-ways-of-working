@@ -28,7 +28,7 @@ One folder per tool: a short guide and ready files. Most lessons in the guides c
 Two tools could do it? Take the one with fewer parts. Write the choice and the reason into the decision log.
 
 ## For every tool
-- Keys live in `.env` on your computer and in the settings of the host or of n8n. Never in a file of the repo, never in a chat.
+- Keys live in `.env` on your computer (`app.py` loads it) and in the settings of the host or of n8n. Never in a file of the repo, never in a chat.
 - Names, emails and notes of people go to another service only when the owner has said yes. `compliance/privacy_and_ai.md` names every service.
 - Prices, free limits and model names change. Look them up at the kick-off and write down the day.
 - Every outside service can fail. Decide before: does the app stop with a clear text, or does it go on without it?

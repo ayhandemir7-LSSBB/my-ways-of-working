@@ -51,7 +51,8 @@ The same names in every project. Create a folder only when a file goes into it. 
 | `tests/` | All checks. `run.py` starts them |
 | `compliance/` | Privacy, GDPR and EU AI Act |
 | `.claude/`, `.codex/`, `.github/`, `.vscode/` | Agents, guard and log for Claude Code and Codex, checks on GitHub, settings of VS Code |
-| `n8n/`, `notebooks/`, `outputs/` | Only when needed: workflows, notebooks, results that code makes |
+| `n8n/`, `notebooks/` | Only when needed: workflows, notebooks |
+| `outputs/` | Results that code makes. Git ignores it, because they can hold private data |
 | `strategy/`, `brand/`, `demo/`, `screenshots/` | Only when needed: plans and costs, logo, public demo, pictures |
 
 ## Card flow

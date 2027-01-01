@@ -80,7 +80,7 @@ def off():
 
 
 def spend(tokens_in, tokens_out):
-    price_in, price_out = map(float, os.getenv("AI_PRICE", "10,50").split(","))  # no price set: count too much, not too little
+    price_in, price_out = map(float, (os.getenv("AI_PRICE") or "10,50").split(","))  # no price set: count too much, not too little
     with _lock:
         now = status()
         _save({**now, "usd": now["usd"] + (tokens_in * price_in + tokens_out * price_out) / 1_000_000})

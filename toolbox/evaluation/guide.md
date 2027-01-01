@@ -7,7 +7,7 @@
 | `golden_set.csv` | `data/`, real cases into `private/` |
 | `evaluate.py` | the root of the repo. Change `answer()` so that it calls your app, and the path of the set |
 
-`python evaluate.py "prompt v2"` prints the score, the score per kind and every mistake. With `LANGSMITH_API_KEY` the run is also in LangSmith, where two versions stand side by side. Accounts in the EU also need `LANGSMITH_ENDPOINT`.
+`python evaluate.py "prompt v2"` prints the score, the score per kind and every mistake. With `LANGSMITH_API_KEY` in `.env` the run is also in LangSmith, where two versions stand side by side. **The texts of the cases go there too**, so real ones only with the owner's yes. Accounts in the EU also need `LANGSMITH_ENDPOINT`.
 
 ## The golden set
 - 20 to 50 real cases with the right answer **and the reason**. A person writes them, never the model that is tested.

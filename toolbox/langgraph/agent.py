@@ -7,6 +7,7 @@ Put it to use: into backend/, and "langchain" and "langchain-openai" with their 
 import os
 import sys
 
+from dotenv import load_dotenv
 from langchain.agents import create_agent
 from langchain_core.tools import tool
 from langchain_openai import ChatOpenAI
@@ -45,5 +46,6 @@ def answer(agent, question, talk="talk-1"):
 
 
 if __name__ == "__main__":
+    load_dotenv()  # the keys from .env
     text, used = answer(build(), sys.argv[1])
     print(text, "\nTools used:", used or "none. Do not trust this answer")

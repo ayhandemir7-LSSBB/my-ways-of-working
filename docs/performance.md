@@ -1,6 +1,6 @@
 # Performance: time, computing power and tokens
 
-Every rule here was measured on a real project, [Career Desk](https://github.com/ayhandemir7-LSSBB/CareerDesk), on 1 January 2027, the one about sessions while this repo was made.
+Every rule here was measured on a real project, [Career Desk](https://github.com/ayhandemir7-LSSBB/CareerDesk), on 1 January 2027, the ones about sessions and the reviewer while this repo was made.
 
 | Rule | What the measurement showed |
 | --- | --- |
@@ -14,6 +14,7 @@ Every rule here was measured on a real project, [Career Desk](https://github.com
 | Tests never wait for a pretended delay | Skipping such waits and other brakes made the checks 23% faster |
 | Read the section you need, not the whole file | One long README was about 9,700 tokens |
 | A fresh session for every card. Board, specs and decisions hold what the next one needs | In one long session 97% of 18.7 million tokens were the same text, read again with every step |
+| One reviewer per card, with the plan and the list of files | It found ten real mistakes that 39 green checks had missed, for 124,000 tokens and in less than four minutes |
 | Few agents with enough work each | 16 small agents used 1.76 million tokens. One that made only two calls still used 101,000 |
 
 ## Before you make something faster

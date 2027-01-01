@@ -54,6 +54,11 @@ class Ai(unittest.TestCase):
         self.assertIs(sent["store"], False)
         self.assertEqual(ai.status()["usd"], 2)  # one million in at 1 dollar, 100,000 out at 10 dollars
 
+    def test_without_a_price_it_counts_too_much_and_not_too_little(self):
+        with patch.dict("os.environ", AI_PRICE="", AI_BUDGET_USD=""):
+            ai.ask("", "", {"language": str})
+            self.assertEqual((ai.status()["usd"], ai.status()["limit"]), (15, 5))
+
     def test_the_limit_and_the_switch_stop_the_next_request(self):
         ai.ask("", "", {"language": str})
         ai.switch(False)

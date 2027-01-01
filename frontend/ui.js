@@ -42,6 +42,7 @@ async function attempt(box, work, wrong = text => text && notice(text)) {
 }
 // the button itself shows how far it is: progress(box, 5, k => loadPart(k), 'Up to date')
 async function progress(box, count, step, doneText) {
+  if (box.getAttribute('aria-busy') === 'true') return;
   const text = $('span', box), fill = $('em', box), before = text.textContent;
   await attempt(box, async () => {
     for (let k = 1; k <= count; k++) {
@@ -60,10 +61,15 @@ function hold(text, done) {
   const box = make(`<button type="button" class="hold"><span>${safe(text)}</span><em aria-hidden="true">${safe(text)}</em></button>`), words = [$('span', box), $('em', box)];
   let timer;
   const start = event => {
-    if (timer || (event.type === 'keydown' && !['Enter', ' '].includes(event.key))) return;
+    // a key that stays down repeats itself. One hold is one action
+    if (timer || event.repeat || box.matches('.done') || (event.type === 'keydown' && !['Enter', ' '].includes(event.key))) return;
     event.preventDefault();
     box.classList.add('on');
-    timer = setTimeout(() => { timer = null; box.classList.replace('on', 'done'); done(box); }, 900);
+    timer = setTimeout(async () => {
+      timer = null;
+      box.classList.replace('on', 'done');
+      try { await done(box); } finally { box.classList.remove('done'); } // it did not work? Then hold again
+    }, 900);
   };
   const stop = () => {
     if (!timer) return;
@@ -124,7 +130,7 @@ function search(label, find) {
 
 // ---------- menu: grows out of the button that opened it. items: [['Change', run], ['Delete', run, 'bad']] ----------
 function menu(opener, items) {
-  const old = $('.menu');
+  const old = $('.menu.open');
   if (old) return old.close();
   const box = make('<div class="menu" role="menu"></div>'), a = app.getBoundingClientRect(), b = opener.getBoundingClientRect();
   const close = back => {
@@ -175,7 +181,7 @@ function sheet(title, fill) {
     setTimeout(() => { shade.remove(); box.remove(); }, calm ? 0 : 260);
     if (from?.isConnected) from.focus({ preventScroll: true });
   };
-  const escape = event => { if (event.key === 'Escape' && !$('.menu')) close(); };
+  const escape = event => { if (event.key === 'Escape' && !$('.menu.open')) close(); };
   const wrong = text => $('.wrong', box).textContent = text || '';
   shade.onclick = $('header button', box).onclick = close;
   box.onsubmit = event => event.preventDefault();
@@ -253,6 +259,10 @@ function glide(box, change) {
     else if (Math.abs(was - top) > 1) n.animate([{ transform: `translateY(${was - top}px)` }, { transform: 'none' }], { duration: 300, easing: 'cubic-bezier(.22,.8,.25,1)' });
   }
 }
+
+// the keyboard of a phone covers the lower half of the screen. Forms and notices move up by its height
+const lift = () => app.style.setProperty('--keyboard', Math.max(0, innerHeight - visualViewport.height - visualViewport.offsetTop) + 'px');
+for (const type of ['resize', 'scroll']) window.visualViewport?.addEventListener(type, lift);
 
 // small things this device remembers, such as the last view. In a private window it just forgets them
 const keep = {

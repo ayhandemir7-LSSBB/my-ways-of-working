@@ -19,5 +19,8 @@ __pycache__/
 node_modules/
 .DS_Store
 
-# pictures of the screens from tests/test_design.py
-outputs/look/
+# results that code makes. They can hold private data. What the project needs moves to docs/ or data/
+outputs/
+
+# notebooks only for trying things
+workbench_*.ipynb

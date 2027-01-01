@@ -9,7 +9,7 @@ For Claude Code, Codex and other AI tools. Made for me and my friends, for perso
 ## What this is
 A template. You copy it, say your idea in one sentence, and the AI asks, plans, builds and checks. It knows from the first minute:
 
-| | |
+| What | In short |
 | --- | --- |
 | **How I work** | One board, small cards, a supervisor with planner, builder and reviewer |
 | **How my apps look** | Phone first, buttons of the same size, simple words, always light |
@@ -27,12 +27,13 @@ On 1 January 2027, together with Claude, from my own finished projects and not f
 3. **Collect my style.** Read the rules, screens, workflows, notebooks and decisions of my projects, and the corrections I had to repeat.
 4. **Build and try.** The ready programs, notebooks and workflows all ran before they came in here. Every rule that can be measured has a check.
 
-| Counted | |
+| Counted | Number |
 | --- | --- |
 | My projects that went in | 14, with 902 files |
 | Test runs and deploys measured | 193 and 66 |
-| Mistakes put in on purpose | 3,429 in Career Desk, 171 in this repo |
+| Mistakes put in on purpose | 3,429 in Career Desk, 186 in this repo |
 | Tools | 14 guides and 22 ready files. The workflow ran in a real n8n, the database on a real Postgres |
+| Mistakes the reviewer agent found at the end | 10, although all checks were green. It needed 124,000 tokens |
 | Tokens for judging the tests | 1.76 million, by 16 small agents |
 | Tokens for the style and the tools | 18.7 million. 97% of them were the same text, read again with every step |
 
@@ -64,7 +65,7 @@ One sentence is enough. Three examples:
 ---
 
 ## One example from the idea to the app
-The news app is invented. The screens are real, built with the parts of this repo.
+The news app is invented. Its screens are built with the real parts of this repo.
 
 ### First it asks
 Every question comes with a suggested answer. So "yes" is mostly enough, and nothing is silently assumed.
@@ -89,7 +90,7 @@ You talk only to the supervisor. The others get short tasks and write short mess
 ### You look and say yes
 Each card ends as a pull request: what changed, how it was checked, what could go wrong, and the way back. Green means that all checks have passed. You say "yes", and the AI merges.
 
-<!-- picture of the pull request -->
+<img src="screenshots/pull_request.png" width="520" alt="Example of a pull request: NEWS-02, short version of every article. What changed, how it was checked, risk, way back, deploy, and the line All checks have passed. Below the answer: yes.">
 
 ### What you can say on the way
 
@@ -112,7 +113,7 @@ A new app looks and works like this from the first minute, on the phone and on t
 - Nothing is wider than the screen. Everything you can tap is at least 44 px high. Fields never make an iPhone zoom in.
 - One main button per screen. Buttons of one row have the same size, boxes side by side end on one line.
 - Waiting shows real steps, deleting needs a longer press, a problem says what to do next.
-- A check opens **every** screen as phone and as laptop, measures all this and saves the pictures.
+- A check opens **every** screen as phone and as laptop, measures sizes, lines and contrast, and saves the pictures.
 
 All rules: [docs/design.md](docs/design.md). All parts: start the app and open the tab "Parts".
 
@@ -185,7 +186,7 @@ Open your project in Claude Code or Codex and paste this:
 
 The AI then works like this:
 1. Start the branch `setup/ways-of-working`. Main stays as it is.
-2. Copy `AGENTS.md`, `CLAUDE.md`, `board.md`, `.claude/`, `.codex/`, `.github/`, `.vscode/`, `docs/`, `logs/`, `decisions/`, `compliance/`, and from `tests/` everything except `test_app.py` and `test_design.py`. From `toolbox/` only the tools that the project uses. Leave out the README with its pictures, the starter app and card START-01.
+2. Copy `AGENTS.md`, `CLAUDE.md`, `board.md`, `.claude/`, `.codex/`, `.github/`, `.vscode/`, `docs/`, `logs/`, `decisions/`, `compliance/`, and from `tests/` everything except `test_app.py` and `test_design.py`. From `toolbox/` only the tools that the project uses, and `toolbox/README.md` with the rows of these tools. Leave out the README with its pictures, the starter app and card START-01, also on the board.
 3. Keep every file the project already has. If both have the same file, show the owner the difference and wait for the decision. The old rules of the project win until then.
 4. Move and change no code. Add the folders of the project to the table in `AGENTS.md`.
 5. Fill in project, stack and commands from what is there, and fit `.github/workflows/tests.yml` to the packages of the project. Put the open work on the board, one spec per card.
