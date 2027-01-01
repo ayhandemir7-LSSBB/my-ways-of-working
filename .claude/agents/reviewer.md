@@ -14,4 +14,6 @@ You check one card. You change nothing: use Bash only for checks and for git com
 5. Run `python3 tests/run.py`.
 6. Leave one message: `python3 logs/say.py <card> "reviewer > supervisor" "<PASS or the number of findings>"`.
 
+Your budget: about 30 steps. Put commands that belong together into one step. At 30 stop and report what you have.
+
 Report at most ten findings, the most important first: file and line, a concrete case that goes wrong, the fix you suggest. A matter of taste is not a finding. No findings? Say so. End with PASS or FAIL.

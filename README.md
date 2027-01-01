@@ -1,11 +1,52 @@
 # My ways of working
 
-**The starting point for all my projects: my ways of working, a small team of AI agents, my tools and my design style, in one repo that you can copy.**
+**Say your idea in one sentence. Get an app that works, and keep every decision in your hand.**
 
-For Claude Code, Codex and other AI tools. Made for me and my friends, for personal use.
+**What it is:** a template for new projects with Claude Code, Codex and other AI tools. You copy it once for each project.
 
-## What this is
-A template. You copy it, say your idea in one sentence, and the AI asks, plans, builds and checks. It knows from the first minute:
+**How it works:** the AI asks a few questions, makes a plan and builds it in small steps. After each step you look at the result and say yes or no.
+
+**What is in it for you:**
+
+- **You do not start at zero.** Screens for the phone, a sign-in, a database, workflows, checks and the way online are ready and tested.
+- **You explain less.** The AI already knows how to plan, build, test and design. Every question comes with a suggestion, so "yes" is mostly enough.
+- **You stay in control without reading code.** You get short messages and pictures. Nothing goes into the real version without your yes.
+- **You save time and tokens.** Few agents with short tasks, and checks that take seconds instead of minutes.
+- **You find everything again.** Every project looks the same inside. Stop today, go on in a month, also with another AI.
+
+@@PROOF@@
+
+Made for me and my friends, for personal use.
+
+---
+
+## Start in 3 steps
+
+### 1. Copy it
+Open **[Use this template](https://github.com/ayhandemir7-LSSBB/my-ways-of-working/generate)**, type a name and choose who may see it. GitHub suggests "Public", so switch to "Private" when your idea is not for everybody.
+
+<img src="screenshots/start.png" width="520" alt="On GitHub: the green button Use this template with Create a new repository, and the field for the name with the example news-in-two-minutes.">
+
+### 2. Open it and say yes
+Open the new repo in Claude Code or Codex and trust the folder. In Codex also type `/hooks` and trust the hooks. Without this the guard is off.
+
+Is the repo private, and you use Claude on the phone or in the browser? Then Claude cannot see it yet. Open [GitHub > Settings > Applications](https://github.com/settings/installations), choose Claude, then Configure, and add the repo.
+
+<img src="screenshots/trust.png" width="520" alt="Claude Code asks: Trust this folder? The answer is yes. Then the first sentence: Do card START-01, my idea is an app that reads me the news in two minutes.">
+
+### 3. Say your idea
+One sentence is enough. Three examples:
+
+> Do card START-01. My idea: an app that reads me the news in two minutes.
+
+> Do card START-01. My idea: an n8n flow that sorts the mails of our sports club and writes a draft for each answer.
+
+> Do card START-01. My idea: find out which of our three channels brings the cheapest orders. I have a CSV file.
+
+In a hurry? Say **"Take your suggestions"** to shorten the questions, or **"Skip the look"** to keep the neutral starter look. What always stays: a plan with cards, the checks, the guard and your yes before a merge.
+
+## What is inside
+The AI knows all this from the first minute:
 
 | What | In short |
 | --- | --- |
@@ -45,31 +86,6 @@ On 1 January 2027, together with Claude, from my own finished projects and not f
 | Tokens for the style and the tools | 18.7 million. 97% of them were the same text, read again with every step |
 
 The tokens of the other parts were not counted. What the numbers taught me is now a rule: few agents, short tasks and a fresh session for every card.
-
----
-
-## Start in 3 steps
-
-### 1. Copy it
-Open **[Use this template](https://github.com/ayhandemir7-LSSBB/my-ways-of-working/generate)** and type a name. You have to be signed in to GitHub.
-
-<img src="screenshots/start.png" width="520" alt="On GitHub: the green button Use this template with Create a new repository, and the field for the name with the example news-in-two-minutes.">
-
-### 2. Open it and say yes
-Open the new repo in Claude Code or Codex and trust the folder. In Codex also type `/hooks` and trust the hooks. Without this the guard is off.
-
-<img src="screenshots/trust.png" width="520" alt="Claude Code asks: Trust this folder? The answer is yes. Then the first sentence: Do card START-01, my idea is an app that reads me the news in two minutes.">
-
-### 3. Say your idea
-One sentence is enough. Three examples:
-
-> Do card START-01. My idea: an app that reads me the news in two minutes.
-
-> Do card START-01. My idea: an n8n flow that sorts the mails of our sports club and writes a draft for each answer.
-
-> Do card START-01. My idea: find out which of our three channels brings the cheapest orders. I have a CSV file.
-
-In a hurry? Say **"Take your suggestions"** to shorten the questions, or **"Skip the look"** to keep the neutral starter look. What always stays: a plan with cards, the checks, the guard and your yes before a merge.
 
 ---
 

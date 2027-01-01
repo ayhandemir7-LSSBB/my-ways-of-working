@@ -34,7 +34,7 @@ Always light, also when the phone is in dark mode. Fonts are files in `frontend/
 - Icons are thin lines from `icons.js`. No emojis on the screens.
 
 ## 4. Which part when
-All parts are in `frontend/ui.js`. The tab "Parts" of the starter app shows each one. Use them before you invent a new one.
+All parts are in `frontend/ui.js`, each with a comment that says how to use it. Use them before you invent a new one. While the starter app is still there, its tab "Parts" shows them.
 
 | The person wants to | Use |
 | --- | --- |

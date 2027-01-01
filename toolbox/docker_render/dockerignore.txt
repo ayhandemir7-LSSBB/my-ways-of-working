@@ -9,4 +9,4 @@
 !frontend/*
 !frontend/fonts/*
 !data/
-!data/demo_ideas.json
+!data/demo_*.json

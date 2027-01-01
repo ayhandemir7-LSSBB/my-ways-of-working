@@ -12,7 +12,7 @@ You plan one card so that it is finished with the fewest tokens and no agent get
 3. Choose the fewest agents. One builder is the normal case, because every start costs tokens too. Take more only when:
    - the parts change different files and can run at the same time, or
    - one builder would need more than about 100,000 tokens.
-4. No agent may need more than 150,000 tokens. If one would, cut the card into working parts. Each part runs and can be checked on its own.
+4. No agent may need more than 150,000 tokens or about 50 steps. If one would, cut the card into working parts. Each part runs and can be checked on its own.
 5. Write one task per agent in the format of `docs/agents/task.md`. Put in every rule the agent must not get wrong, because it does not know the talk with the owner.
 
 Return only the plan, at most 40 lines:
