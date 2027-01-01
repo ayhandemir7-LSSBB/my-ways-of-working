@@ -22,8 +22,8 @@ except ImportError:
 
 ROOT = Path(__file__).resolve().parents[1]
 LOOK = ROOT / "outputs" / "look"
-SIZES = {"phone": dict(viewport={"width": 390, "height": 844}, has_touch=True, is_mobile=True, device_scale_factor=2),
-         "laptop": dict(viewport={"width": 1280, "height": 800})}
+SIZES = {"phone": dict(viewport={"width": 390, "height": 844}, has_touch=True, is_mobile=True, device_scale_factor=2, locale="en-GB"),  # dates as in Europe
+         "laptop": dict(viewport={"width": 1280, "height": 800}, locale="en-GB")}
 
 # Runs in the browser and returns the problems of what is visible right now, in words
 MEASURE = """phone => {
