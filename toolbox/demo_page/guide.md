@@ -11,6 +11,8 @@
 2. `python demo/make_demo.py` builds `demo/index.html`. Run it again after every change of the screens.
 3. The owner switches it on: GitHub > Settings > Pages > Deploy from a branch > `main`. The address ends with `/demo/`.
 
+Is the repo private? GitHub Pages is free only for public repos. Then make a small public repo with nothing but the finished `index.html` and a short README. Example: [who-has-my-drill-demo](https://github.com/ayhandemir7-LSSBB/who-has-my-drill-demo).
+
 ## Rules
 - **The demo opens the real files of `frontend/`.** A copy would look old after a week.
 - **Only invented data.** One invented person for everything, for example Sam Taylor. Numbers from a script with a fixed start, so that everybody sees that they are invented.

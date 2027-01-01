@@ -52,6 +52,7 @@ All parts are in `frontend/ui.js`, each with a comment that says how to use it. 
 | understand the screen | `guide()`: four steps with the key word in bold and one tip, beside the fields |
 | see examples | `panel()`, closed at first |
 | start with nothing | `.empty`: say what belongs here and how to start |
+| copy or share a text | Some browsers forbid it, for example the one inside another app. Then try the next way, and at the end mark the text and let the person go on |
 
 ## 5. Motion
 Motion explains what just happened. It is fast (120 to 350 ms), never delays an action and ends on a clear result. It stops when the phone asks for less motion. The parts above already do this.

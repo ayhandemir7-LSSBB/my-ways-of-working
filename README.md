@@ -14,7 +14,7 @@
 - **You save time and tokens.** Few agents with short tasks, and checks that take seconds instead of minutes.
 - **You find everything again.** Every project looks the same inside. Stop today, go on in a month, also with another AI.
 
-**Tried on the first day** with an invented idea and played answers: an app that remembers who has my drill. The AI asked 14 questions, drew three looks, planned seven small steps and built four of them so far. Its reviewer found 3 mistakes that 56 green checks had missed. The 21 weak points that two fresh AIs named are repaired here.
+**Tried on the first day** with an invented idea and played answers: an app that remembers who has my drill. The AI asked 14 questions, drew three looks, planned seven small steps and built four of them so far. Its reviewer found 3 mistakes that 56 green checks had missed. The 21 weak points that two fresh AIs named are repaired here. **[Try the app](https://ayhandemir7-lssbb.github.io/who-has-my-drill-demo/)**, all data in it are invented.
 
 Made for me and my friends, for personal use.
 
