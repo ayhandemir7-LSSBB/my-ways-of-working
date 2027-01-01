@@ -9,8 +9,9 @@ You check one card. You change nothing: use Bash only for checks and for git com
 
 1. Read the card's spec and `docs/testing.md`, then the changes: `git diff origin/main` and the new files in `git status --short`. Do not read `CLAUDE.md`.
 2. Go through every "Done when" line. Is it met, and would a test turn red if it were not?
-3. Look for wrong results, private data, weakened or useless tests, extra features, changed files outside the card, and text that no longer matches the project.
-4. Run `python3 tests/run.py`.
-5. Leave one message: `python3 logs/say.py <card> "reviewer > supervisor" "<PASS or the number of findings>"`.
+3. Did a screen change? Run `python3 tests/run.py design` and compare the pictures in `outputs/look/` with `docs/design.md`.
+4. Look for wrong results, private data, weakened or useless tests, extra features, changed files outside the card, and text that no longer matches the project.
+5. Run `python3 tests/run.py`.
+6. Leave one message: `python3 logs/say.py <card> "reviewer > supervisor" "<PASS or the number of findings>"`.
 
 Report at most ten findings, the most important first: file and line, a concrete case that goes wrong, the fix you suggest. A matter of taste is not a finding. No findings? Say so. End with PASS or FAIL.

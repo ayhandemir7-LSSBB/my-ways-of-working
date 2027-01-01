@@ -1,6 +1,0 @@
-/* The look of the app. Keep colours and sizes here, not in Python. */
-.gradio-container {
-  width: 100% !important;
-  max-width: 720px !important;
-  margin: 0 auto !important;
-}

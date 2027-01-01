@@ -10,17 +10,28 @@
 The **owner** is the person this repo belongs to. The owner decides, approves and merges.
 
 ## Stack
-Python 3.12, Gradio 6, plain CSS and JavaScript without a build step, checks on GitHub. The kick-off can choose another stack. Then write it here.
+Python 3.12, Gradio 6 with our own screens in plain CSS and JavaScript (no build step), checks on GitHub. The kick-off can choose another stack. Then write it here.
 
 ## Commands
 ```bash
-uv venv --python 3.12 && uv pip install -r requirements.txt   # once. No uv? pip install uv
+uv venv --python 3.12 && uv pip install -r requirements.txt -r requirements-dev.txt   # once. No uv? pip install uv
 .venv/bin/python app.py         # starts the app and prints its address
 python3 tests/run.py app        # only the checks with this word in the file name
+python3 tests/run.py design     # measures every screen as phone and laptop, pictures in outputs/look/
 python3 tests/run.py            # all checks, once before each push
 python3 logs/say.py START-01 "builder > reviewer" "Ready for review"   # message to the other agents
 python3 logs/say.py START-01    # the messages of one card
 ```
+
+## Guides
+Read only what your card touches, before you start:
+
+| The card touches | Read |
+| --- | --- |
+| Code | `docs/coding.md` |
+| A screen, a picture or words that people read | `docs/design.md` |
+| A check | `docs/testing.md` |
+| Gradio, an AI model, n8n, LangChain, LangGraph, LangSmith, RAG, notebooks, analysis, Airtable, Neon, Notion, Render, Docker, a demo or slides | the guide of this tool, `toolbox/README.md` shows which |
 
 ## Folders
 The same names in every project. Create a folder only when a file goes into it. A new name needs the owner's yes and a row here.
@@ -31,14 +42,17 @@ The same names in every project. Create a folder only when a file goes into it. 
 | `specs/` | One spec per card |
 | `logs/` | Messages between the agents and the automatic log |
 | `decisions/` | What was decided and why |
-| `docs/` | Guides: coding, testing, performance. `docs/agents/` connects the planning skills |
+| `docs/` | Guides: coding, design, testing, performance. `docs/agents/` connects the planning skills |
+| `toolbox/` | One folder per tool: a guide and ready files |
 | `app.py` | Starts the app. No calculations |
 | `backend/` | Logic and data access |
-| `frontend/` | The look: CSS, JavaScript, fonts |
+| `frontend/` | The screens. `theme.css` is the look, `ui.css` and `ui.js` are the building blocks, `app.js` uses them |
 | `data/` | Invented demo data only |
 | `tests/` | All checks. `run.py` starts them |
 | `compliance/` | Privacy, GDPR and EU AI Act |
-| `.claude/`, `.codex/`, `.github/` | Agents, guard and log for Claude Code and Codex, checks on GitHub |
+| `.claude/`, `.codex/`, `.github/`, `.vscode/` | Agents, guard and log for Claude Code and Codex, checks on GitHub, settings of VS Code |
+| `n8n/`, `notebooks/` | Only when needed: workflows, notebooks |
+| `outputs/` | Results that code makes. Git ignores it, because they can hold private data |
 | `strategy/`, `brand/`, `demo/`, `screenshots/` | Only when needed: plans and costs, logo, public demo, pictures |
 
 ## Card flow

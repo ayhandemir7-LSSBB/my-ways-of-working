@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex">
+<title>Sign in</title>
+<style>
+/* The colours are the ones of frontend/theme.css. Change both together. */
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; background: #f3f5f4; color: #1b2930; font: 400 17px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+form { display: grid; gap: 16px; width: min(100% - 36px, 400px); margin: 0 auto; padding: 18vh 0 calc(40px + env(safe-area-inset-bottom)); }
+h1 { margin: 0 0 4px; font-size: 28px; line-height: 1.2; }
+label span { display: block; margin-bottom: 4px; color: #52636c; font-size: 15px; font-weight: 550; }
+input { display: block; width: 100%; min-height: 48px; padding: 10px 14px; border: 1.5px solid #8a9995; border-radius: 12px; background: #fff; color: inherit; font: inherit; }
+input:focus-visible { outline: 0; border-color: #2463b5; box-shadow: 0 0 0 3px #2463b533; }
+button { min-height: 52px; border: 0; border-radius: 12px; background: #1b2930; color: #fff; font: inherit; font-weight: 650; cursor: pointer; }
+button:focus-visible { outline: 3px solid #2463b5; outline-offset: 2px; }
+button:disabled { opacity: .75; }
+p { margin: 0; color: #52636c; font-size: 15px; }
+.wrong { color: #b3203a; font-size: 17px; font-weight: 600; }
+.wrong:empty { display: none; }
+</style>
+</head>
+<body>
+<form method="post" action="/sign-in">
+<h1>Sign in</h1>
+<label><span>Name</span><input name="user" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required></label>
+<label><span>Password</span><input name="password" type="password" autocomplete="current-password" required></label>
+<p class="wrong" role="alert"><!--PROBLEM--></p>
+<button>Open</button>
+<p>This device stays signed in for 90 days after your last visit.</p>
+</form>
+<script>
+const button = document.querySelector('button');
+document.querySelector('form').onsubmit = () => { button.disabled = true; button.textContent = 'Opening'; };
+// with the back button of the browser the form is ready again
+addEventListener('pageshow', () => { button.disabled = false; button.textContent = 'Open'; });
+</script>
+</body>
+</html>

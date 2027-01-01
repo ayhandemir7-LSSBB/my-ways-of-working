@@ -1,0 +1,2 @@
+# Only for the checks, never for the live app
+playwright==1.66.1

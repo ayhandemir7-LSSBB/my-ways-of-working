@@ -1,0 +1,12 @@
+# First everything is forbidden, then the app names what it needs. So no private file can slip into the image.
+# A new file that the app needs when it runs gets its line here.
+**
+!requirements.txt
+!app.py
+!backend/
+!backend/*.py
+!frontend/
+!frontend/*
+!frontend/fonts/*
+!data/
+!data/demo_ideas.json

@@ -1,0 +1,211 @@
+{
+  "name": "Error handler",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Error handler\nEvery workflow that names it under **Settings > Error workflow** ends here when it stops.\n1. Switch on the alert or the table, or both, and choose the credentials.\n2. Publish it.\n3. Break a node of the other workflow on purpose, call it once, and see whether the alert arrives.",
+        "width": 600,
+        "height": 180,
+        "color": 7
+      },
+      "id": "ec66a787-95e7-41d1-b731-af10506bf2ef",
+      "name": "Note: How to use",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -20,
+        -240
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "3f98e277-4cbd-47ad-9c90-a9587403e430",
+      "name": "A workflow stopped",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// An error text can quote what a person typed. So keep it short.\nconst event = $input.first().json || {};\nconst run = event.execution || {};\nconst id = String(run.id || '');\nreturn [{ json: {\n  created_at: new Date().toISOString(),\n  workflow: String(event.workflow?.name || 'Unknown workflow'),\n  reference: id ? 'RUN-' + id : '',\n  node: String(run.lastNodeExecuted || 'Unknown node'),\n  error: String(run.error?.message || event.trigger?.error?.message || 'No error text').slice(0, 300),\n  link: String(run.url || ''),\n  solved: false,\n} }];"
+      },
+      "id": "c7a2ea20-b2f1-4c94-ae05-319acb5c7427",
+      "name": "Keep only what helps",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#alerts",
+          "mode": "name"
+        },
+        "text": "={{ $json.reference }} stopped in {{ $json.workflow }}\nNode: {{ $json.node }}\nError: {{ $json.error }}\n{{ $json.link }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "id": "57ee05cd-e009-42c7-bebf-f20686734721",
+      "name": "Alert in Slack",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        440,
+        -20
+      ],
+      "disabled": true,
+      "onError": "continueRegularOutput",
+      "webhookId": "4cdd2055-930d-4eaf-94f4-733f3e7d1bfb",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "",
+          "mode": "list"
+        },
+        "table": {
+          "__rl": true,
+          "value": "",
+          "mode": "list"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "created_at": "={{ $('Keep only what helps').first().json.created_at }}",
+            "workflow": "={{ $('Keep only what helps').first().json.workflow }}",
+            "reference": "={{ $('Keep only what helps').first().json.reference }}",
+            "node": "={{ $('Keep only what helps').first().json.node }}",
+            "error": "={{ $('Keep only what helps').first().json.error }}",
+            "link": "={{ $('Keep only what helps').first().json.link }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "created_at",
+              "displayName": "created_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "workflow",
+              "displayName": "workflow",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "reference",
+              "displayName": "reference",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "node",
+              "displayName": "node",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "error",
+              "displayName": "error",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "link",
+              "displayName": "link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {
+          "typecast": true
+        }
+      },
+      "id": "9be4bcfc-49b6-4a08-b2e6-cc3ababced20",
+      "name": "Row in Airtable",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        660,
+        -20
+      ],
+      "disabled": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000
+    }
+  ],
+  "connections": {
+    "A workflow stopped": {
+      "main": [
+        [
+          {
+            "node": "Keep only what helps",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Keep only what helps": {
+      "main": [
+        [
+          {
+            "node": "Alert in Slack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Alert in Slack": {
+      "main": [
+        [
+          {
+            "node": "Row in Airtable",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}

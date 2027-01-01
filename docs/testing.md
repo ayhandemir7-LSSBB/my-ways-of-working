@@ -2,6 +2,7 @@
 
 ```bash
 python3 tests/run.py app     # while you work: only the part you change
+python3 tests/run.py design  # after a change of a screen: measures all screens, pictures in outputs/look/
 python3 tests/run.py         # once before the push: everything
 ```
 
@@ -14,7 +15,7 @@ python3 tests/run.py         # once before the push: everything
 ## Write it when
 - Rules, money and dates: the test first, then the code.
 - A bug: first a test that fails because of the bug, then the fix.
-- A screen: one test that the screen opens and the main path works. Then look at it yourself.
+- A screen: `tests/test_design.py` finds new tabs by itself and measures them. Write one more test for the main path. Then look at the pictures yourself.
 
 ## Do not write
 - Tests of Gradio, Python or another library. Test only our own part.

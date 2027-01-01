@@ -18,3 +18,9 @@ __pycache__/
 .ipynb_checkpoints/
 node_modules/
 .DS_Store
+
+# results that code makes. They can hold private data. What the project needs moves to docs/ or data/
+outputs/
+
+# notebooks only for trying things
+workbench_*.ipynb

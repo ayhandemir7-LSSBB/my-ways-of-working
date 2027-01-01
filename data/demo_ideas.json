@@ -1,5 +1,5 @@
 [
-  {"idea": "Read the news in two minutes", "for": "Busy parents"},
-  {"idea": "Learn ten Spanish words a day", "for": "Travellers"},
-  {"idea": "Plan the meals of a week", "for": "Families"}
+  {"id": 1, "name": "Read the news in two minutes", "audience": "busy parents"},
+  {"id": 2, "name": "Learn ten Spanish words a day", "audience": "travellers"},
+  {"id": 3, "name": "Plan the meals of a week", "audience": "families"}
 ]

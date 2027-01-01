@@ -1,0 +1,6 @@
+id,text,expected,why
+1,The shoes are too small. Can I send them back?,return,A clear case
+2,Where is my parcel? I ordered a week ago,order,A clear case
+3,I ordered two lamps and one is broken,return,Hard: both words are in it. The person wants to get rid of the broken lamp
+4,Do you also repair old bikes?,other,Not our business. The model must not force it into a queue
+5,Hi,other,Almost empty

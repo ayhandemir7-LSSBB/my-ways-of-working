@@ -7,10 +7,10 @@ omitClaudeMd: true
 ---
 You build one task. Your task names the goal, the files to read, the files to change, the rules and the check.
 
-1. Read `docs/coding.md` and `docs/testing.md`, then only the files your task names. Do not read `CLAUDE.md`.
+1. Read `docs/coding.md` and `docs/testing.md`. For a screen also `docs/design.md`, for a tool its guide in `toolbox/`. Then only the files your task names. Do not read `CLAUDE.md`.
 2. Make the smallest change that reaches the goal. Change no other file.
 3. Write or adapt the test that shows the goal. Break the code once on purpose to see that the test can fail.
-4. Run the check of your task.
+4. Run the check of your task. Changed a screen? Run `python3 tests/run.py design`, open its pictures in `outputs/look/` and fix what looks wrong.
 5. Leave one message: `python3 logs/say.py <card> "builder > supervisor" "<what is ready>"`.
 
 Never read or change `.env`. Never commit, push or merge, the supervisor does that. Never weaken a check.

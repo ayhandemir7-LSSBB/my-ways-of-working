@@ -1,0 +1,26 @@
+/* The look of this project: colours, font, corners. The kick-off chooses them, docs/design.md says how.
+   Everything else uses these names, so a new look means changing only this file. Always light.
+   Text needs a contrast of at least 4.5 to what is behind it. tests/test_design.py measures it. */
+#app {
+  /* colours */
+  --ink: #1b2930;          /* text and the main button */
+  --on-ink: #ffffff;       /* text on the main button */
+  --mute: #52636c;         /* second text */
+  --paper: #f3f5f4;        /* the page */
+  --card: #ffffff;         /* cards, forms, fields */
+  --line: #cfd8d5;         /* thin lines around cards */
+  --edge: #8a9995;         /* the line around a field */
+  --track: #e2e8e6;        /* behind a choice, a bar, a shape that waits */
+  --accent: #0b6b5b;       /* the one colour of this project */
+  --accent-soft: #dcefe9;  /* the same colour, very light: the tab that is open */
+  --good: #17734a;         /* only for good news */
+  --bad: #b3203a;          /* only for problems and deleting */
+  --focus: #2463b5;        /* the ring around what the keyboard has reached */
+  /* letters. Another font is a file in frontend/fonts/, never loaded from the internet */
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --size: 17px;            /* never below 16 */
+  /* corners: 0 to 4 px look strict, 12 to 20 px friendly */
+  --corner: 12px;          /* buttons and fields */
+  --corner-card: 16px;     /* cards, lists and forms */
+  --corner-pill: 26px;     /* choices and tabs */
+}

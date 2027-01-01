@@ -49,6 +49,7 @@ Use the format in `docs/agents/task.md`. A good task is short, clear and complet
 - One goal. If you need the word "and" for it, think about two tasks.
 - The files and sections to read, by name. Never "look around".
 - Only the rules that matter for this task. The permanent rules of each role are in its own file in `.claude/agents/`.
+- A task with a screen names `docs/design.md`, a task with a tool names its guide in `toolbox/`.
 - The command that proves the result.
 
 Two builders may run at the same time only when they change different files. Never give two agents the same file.
@@ -84,7 +85,8 @@ Never solve a block by weakening a check, widening the scope or guessing.
 1. Run all checks yourself. Do not trust a report that says "passes".
 2. Give the reviewer the spec and the list of changed files, not your opinion.
 3. Fix what it finds, or say openly why not.
-4. Look at the result the way the owner will: open the screen, click the path, read the text.
+4. Look at the result the way the owner will: look at the pictures in `outputs/look/`, click the path, read the text. What would the owner send back? Fix that first.
+5. A new look or a new kind of screen: show the owner a picture at phone size before you build it. Three directions, your recommendation, then wait.
 
 ## Git, pull request and deploy
 - One card, one branch, one pull request. Small ones are easier to check and to take back.
