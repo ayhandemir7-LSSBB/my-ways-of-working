@@ -1,0 +1,21 @@
+# Render reads this file when the service is created: New > Blueprint > choose the repo. Goes to the root of the repo.
+services:
+  - type: web
+    name: my-app                  # also the address: my-app.onrender.com
+    runtime: python               # with a Dockerfile: docker, and without the two commands
+    plan: free                    # sleeps after a pause and loses its files at every restart
+    region: frankfurt             # the same region as the database
+    autoDeployTrigger: "off"      # a new version goes online only when the owner presses Deploy
+    buildCommand: pip install -r requirements.txt
+    startCommand: python app.py
+    envVars:                      # Render asks for the values once. They are never in the repo
+      - key: PYTHON_VERSION
+        value: 3.12.8             # the same as on your computer
+      - key: APP_USER
+        sync: false
+      - key: APP_PASSWORD
+        sync: false
+#   disk:                         # paid plans only: files that stay, for example private/
+#     name: private
+#     mountPath: /app/private
+#     sizeGB: 1

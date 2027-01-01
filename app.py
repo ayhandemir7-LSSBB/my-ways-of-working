@@ -1,15 +1,21 @@
-"""Starts the app. Calculations belong in backend/, the look in frontend/."""
+"""Starts the app: one Gradio page that holds our own screens. No calculations here.
+
+On your computer:  .venv/bin/python app.py   and open the address it prints
+Online:            the host sets PORT
+"""
 import os
 from pathlib import Path
 
-os.environ.setdefault("GRADIO_ANALYTICS_ENABLED", "False")  # no usage reports to Gradio
+os.environ.setdefault("GRADIO_ANALYTICS_ENABLED", "False")  # before the import, so Gradio reports nothing
 import gradio as gr
 
-from backend.ideas import find, load
+from backend import actions
+
+FRONTEND = Path(__file__).resolve().parent / "frontend"
 
 
-def rows(word=""):
-    return [[idea["idea"], idea["for"]] for idea in find(load(), word)]
+def read(*names):
+    return "\n".join((FRONTEND / name).read_text(encoding="utf-8") for name in names)
 
 
 def address(settings=os.environ):
@@ -17,13 +23,18 @@ def address(settings=os.environ):
     return ("0.0.0.0", int(settings["PORT"])) if "PORT" in settings else ("127.0.0.1", None)
 
 
-with gr.Blocks(title="Starter app") as page:
-    gr.Markdown("# It works\nThis starter app shows invented ideas. The first real card replaces it.")
-    word = gr.Textbox(label="Search")
-    table = gr.Dataframe(rows(), headers=["Idea", "For"], interactive=False)
-    word.change(rows, word, table)
+def start(**more):
+    """Start the server. The tests add their own settings."""
+    with gr.Blocks(title="Starter app") as page:
+        # the order matters: app.js uses the building blocks of ui.js
+        gr.HTML(html_template='<div id="app" lang="en"></div>', apply_default_css=False, server_functions=[actions.command],
+                js_on_load="(() => {\n" + read("icons.js", "ui.js", "app.js") + "\n})();")
+    host, port = address()
+    # the styles go into head: Gradio rewrites what it gets as css
+    return page, page.launch(server_name=host, server_port=port, head=f"<style>{read('theme.css', 'ui.css')}</style>",
+                             theme=gr.themes.Base(font="sans-serif", font_mono="monospace"),  # no fonts from another company
+                             footer_links=[], ssr_mode=False, **more)
 
 
 if __name__ == "__main__":
-    host, port = address()
-    page.launch(server_name=host, server_port=port, css_paths=Path(__file__).with_name("frontend") / "style.css")
+    start()

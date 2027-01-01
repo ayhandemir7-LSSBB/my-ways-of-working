@@ -18,3 +18,6 @@ __pycache__/
 .ipynb_checkpoints/
 node_modules/
 .DS_Store
+
+# pictures of the screens from tests/test_design.py
+outputs/look/

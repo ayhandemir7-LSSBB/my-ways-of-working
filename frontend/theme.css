@@ -1,0 +1,17 @@
+/* The look of this project: colours, one font, corners. The kick-off chooses them.
+   Everything else uses these names, so a new look means changing only this file.
+   Text needs a contrast of at least 4.5 to its background. tests/test_design.py measures it. */
+#app {
+  --ink: #1b2930;          /* text and the main button */
+  --mute: #52636c;         /* second text */
+  --paper: #f3f5f4;        /* the page */
+  --card: #ffffff;         /* cards, sheets, fields */
+  --line: #cfd8d5;         /* thin lines */
+  --accent: #0b6b5b;       /* the one colour of this project */
+  --accent-soft: #dcefe9;
+  --good: #17734a;         /* only for good news */
+  --bad: #b3203a;          /* only for problems and deleting */
+  --now: #b54a00;          /* only for "look here now" */
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;  /* another font is bundled, never loaded from the internet */
+  --corner: 12px;
+}

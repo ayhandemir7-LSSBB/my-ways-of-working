@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 LIMIT = 180  # seconds, so that a hanging check fails instead of waiting forever
 PYTHON = ROOT / ".venv" / "bin" / "python"  # the packages are there, so nobody has to activate anything first
 PYTHON = str(PYTHON) if PYTHON.exists() else sys.executable
-ALONE = {"test_hooks"}  # slow files that run next to the others, not one after the other
+ALONE = {"test_hooks", "test_design"}  # slow files that run next to the others, not one after the other
 
 
 def run(name, command):
